@@ -98,13 +98,6 @@
     <div id="content-area" class="space-y-4"></div>
   </main>
 
-  <!-- Minimal Footer -->
-  <footer class="border-t border-[#262c38] bg-[#0b0d11] py-5 mt-auto">
-    <div id="footer-inner" class="max-w-5xl mx-auto px-4 sm:px-6 text-xs text-[#94a3b8] transition-all">
-      Strength · Joint Health · Control · Energy · Hardness · Adaptation · Autonomic Flexibility
-    </div>
-  </footer>
-
   <script>
     const SCHOOL_STYLES = {
       'Modern Science': 'bg-sky-500/10 text-sky-300 border-sky-500/30',
@@ -897,7 +890,7 @@
 
     function applyContainerWidth() {
       const wide = layoutMode === 'wide' && activeView === 'all';
-      ['header-inner', 'main-inner', 'footer-inner'].forEach(id => {
+      ['header-inner', 'main-inner'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.classList.toggle('max-w-5xl', !wide);
