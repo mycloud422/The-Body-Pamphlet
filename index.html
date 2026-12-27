@@ -31,6 +31,12 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    .chevron {
+      transition: transform 0.2s ease;
+    }
+    [aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
   </style>
 </head>
 <body class="min-h-screen font-sans antialiased flex flex-col bg-[#0b0d11] text-[#cbd5e1]">
@@ -43,10 +49,10 @@
           Reference Matrix
         </span>
         <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#f8fafc]">
-          The Generalist Physical Training Matrix
+          The Body Pamphlet
         </h1>
         <p class="text-xs sm:text-sm text-[#94a3b8]">
-          Broad-spectrum physical modalities across 7 core pillars.
+          Broad-spectrum physical modalities across 7 core pillars. Click any pillar or exercise to expand.
         </p>
       </div>
 
@@ -59,7 +65,8 @@
 
   <!-- Main Reading Area -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
-    <div id="content-area" class="space-y-8"></div>
+    <div id="controls-bar" class="mb-4 flex items-center justify-end gap-2"></div>
+    <div id="content-area" class="space-y-4"></div>
   </main>
 
   <!-- Minimal Footer -->
@@ -70,6 +77,16 @@
   </footer>
 
   <script>
+    const SCHOOL_STYLES = {
+      science: 'bg-sky-500/10 text-sky-300 border-sky-500/30',
+      shaolin: 'bg-amber-500/10 text-amber-300 border-amber-500/30',
+      rehab: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+      breath: 'bg-violet-500/10 text-violet-300 border-violet-500/30',
+      combat: 'bg-rose-500/10 text-rose-300 border-rose-500/30',
+      movement: 'bg-teal-500/10 text-teal-300 border-teal-500/30',
+      tactical: 'bg-orange-500/10 text-orange-300 border-orange-500/30'
+    };
+
     const PILLARS = [
       {
         id: '1',
@@ -78,23 +95,103 @@
         items: [
           {
             name: 'Maximal Strength',
-            description: 'Low-rep heavy compound resistance training to maximize raw neural drive and force output.'
+            school: 'Modern Science · Resistance Training',
+            schoolType: 'science',
+            description: 'Low-rep heavy compound resistance training to maximize raw neural drive and force output.',
+            exercises: [
+              {
+                name: 'Barbell Back Squat',
+                howTo: 'Set the bar across your upper traps, brace your core with a deep breath, and sit your hips back and down until thighs reach parallel or below. Drive hard through the mid-foot to stand back up while keeping your chest proud and knees tracking over your toes. Work in heavy sets of 1–5 reps with 3–5 min rest.'
+              },
+              {
+                name: 'Conventional Barbell Deadlift',
+                howTo: 'Stand with the bar over your mid-foot, hinge down to grip just outside your shins, flatten your spine, and pull slack out of the bar by engaging your lats. Push the floor away with your legs until the bar passes the knees, then drive hips through to lock out tall. Lower under control without bouncing.'
+              },
+              {
+                name: 'Weighted Pull-Up',
+                howTo: 'Hang from a bar with a weight belt or dumbbell between your feet and engage your shoulder blades down and back. Pull smoothly until your chin clears the bar without swinging or kicking, pause briefly at the top, and lower all the way to a full dead hang.'
+              }
+            ]
           },
           {
             name: 'Hypertrophy',
-            description: 'Moderate-to-high rep resistance training to increase muscle cross-sectional area and structural reserve.'
+            school: 'Modern Science · Hypertrophy Training',
+            schoolType: 'science',
+            description: 'Moderate-to-high rep resistance training to increase muscle cross-sectional area and structural reserve.',
+            exercises: [
+              {
+                name: 'Romanian Deadlift (RDL)',
+                howTo: 'Start standing with dumbbells or a barbell at hip height and a slight bend in your knees. Push your hips straight back while sliding the weight down your thighs until you feel a deep stretch in your hamstrings with a flat back. Pause briefly, then squeeze your glutes to return to standing.'
+              },
+              {
+                name: 'Incline Dumbbell Press',
+                howTo: 'Set a bench to 30–45 degrees, retract your shoulder blades into the pad, and press dumbbells up from just outside your upper chest. Lower slowly for 2–3 seconds to a deep chest stretch with elbows angled ~45 degrees, then press back up for 8–12 controlled reps.'
+              },
+              {
+                name: 'Bulgarian Split Squat',
+                howTo: 'Place the top of your rear foot on a bench behind you and stand a comfortable stride forward with the front foot flat. Lower your back knee straight toward the floor while keeping a slight forward torso lean, then drive through the front foot to stand. Perform 8–12 reps per leg.'
+              }
+            ]
           },
           {
             name: 'Plyometrics & Reactive Power',
-            description: 'Depth drops, bounds, and explosive jumps to train the stretch-shortening cycle (SSC) and tendon stiffness.'
+            school: 'Modern Science · Track & Field',
+            schoolType: 'science',
+            description: 'Depth drops, bounds, and explosive jumps to train the stretch-shortening cycle (SSC) and tendon stiffness.',
+            exercises: [
+              {
+                name: 'Depth Jump',
+                howTo: 'Step off a low box (12–24 in)—do not jump off—and land on the balls of both feet with slightly bent knees. Minimize ground contact time and immediately explode straight upward as high as possible, swinging your arms up. Reset fully between reps (3–5 reps per set).'
+              },
+              {
+                name: 'Broad Jump',
+                howTo: 'Stand tall with feet hip-width apart, whip your arms back while dropping rapidly into a quarter squat, then swing arms forward and explode horizontally off both feet. Stick the landing softly with hips back and knees aligned before resetting for the next rep.'
+              },
+              {
+                name: 'Pogo Hops',
+                howTo: 'Keep your knees mostly straight and legs stiff like springs while rebounding rapidly off the balls of your feet. Pull your toes up toward your shins between hops and focus on crisp, short ground contacts for 10–15 seconds per set.'
+              }
+            ]
           },
           {
             name: 'Ballistic / Speed-Strength',
-            description: 'Olympic lift variations, kettlebell swings, and medicine ball throws for maximum rate of force development (RFD).'
+            school: 'Modern Science · Olympic & Power Training',
+            schoolType: 'science',
+            description: 'Olympic lift variations, kettlebell swings, and medicine ball throws for maximum rate of force development (RFD).',
+            exercises: [
+              {
+                name: 'Kettlebell Hardstyle Swing',
+                howTo: 'Hike the kettlebell back high between your thighs with a flat back and hinged hips. Snap your hips violently forward into a standing plank—letting the bell float to chest height with relaxed shoulders—then let it fall back before hinging sharply into the next rep.'
+              },
+              {
+                name: 'Medicine Ball Rotational Slam',
+                howTo: 'Hold a light-to-moderate med ball overhead, rotate your hips and torso forcefully to one side, and slam the ball hard into the floor beside your foot using your whole body. Catch or pick it up, reset, and alternate sides for explosive reps.'
+              },
+              {
+                name: 'Hang Power Clean',
+                howTo: 'Hold the bar at mid-thigh with a flat back and straight arms. Aggressively extend your hips, knees, and ankles (triple extension) while shrugging hard, pulling yourself rapidly under the bar to catch it across your front shoulders in a quarter squat, then stand up.'
+              }
+            ]
           },
           {
             name: 'Strength Endurance',
-            description: 'High-rep calisthenics, heavy carries, and sled work to resist muscular fatigue under continuous load.'
+            school: 'Modern Science · Conditioning & Calisthenics',
+            schoolType: 'science',
+            description: 'High-rep calisthenics, heavy carries, and sled work to resist muscular fatigue under continuous load.',
+            exercises: [
+              {
+                name: 'Heavy Sled Push',
+                howTo: 'Grip the sled handles low with a neutral spine and arms locked straight or slightly bent. Drive forward with powerful, steady strides pushing through the balls of your feet without letting your hips shoot up. Keep a continuous pace for 20–40 meters per effort.'
+              },
+              {
+                name: 'Push-Up Ladder / High-Rep Push-Ups',
+                howTo: 'Set hands just outside shoulder width with glutes and abs squeezed into a rigid line. Lower your chest cleanly to the floor with elbows at ~45 degrees, then press to full lockout without letting your lower back sag. Maintain crisp rhythm under rising fatigue.'
+              },
+              {
+                name: 'Wall Sit Hold',
+                howTo: 'Press your upper and lower back flat against a wall and slide down until your knees and hips are bent at 90 degrees with feet flat and shins vertical. Breathe steadily through your nose while fighting quad burn for 45–90+ seconds.'
+              }
+            ]
           }
         ]
       },
@@ -105,19 +202,83 @@
         items: [
           {
             name: 'Isometric & Tendon Training',
-            description: 'Long-duration holds (e.g., Spanish squats, dead hangs, split squat holds) to increase tendon stiffness, load tolerance, and joint pain relief.'
+            school: 'Modern Science · Sports Rehab',
+            schoolType: 'rehab',
+            description: 'Long-duration holds (e.g., Spanish squats, dead hangs, split squat holds) to increase tendon stiffness, load tolerance, and joint pain relief.',
+            exercises: [
+              {
+                name: 'Spanish Squat Isometric Hold',
+                howTo: 'Loop a heavy resistance band behind both knees anchored to a sturdy rack ahead of you. Lean back against the band tension and sit down to ~70–90 degrees of knee bend with a vertical torso and vertical shins. Hold completely still for 30–45 seconds for 3–5 sets.'
+              },
+              {
+                name: 'Active / Passive Dead Hang',
+                howTo: 'Grip a pull-up bar with straight arms and hang your full body weight. For passive hangs, let your shoulders decompress upward toward your ears; for active hangs, pull shoulder blades down and slightly back. Accumulate 30–60+ seconds.'
+              },
+              {
+                name: 'Split Squat Iso Hold',
+                howTo: 'Drop into a long split-squat stance so your back knee hovers 1–2 inches off the floor and your front shin stays near vertical. Keep your torso tall, distribute pressure evenly through your front foot, and hold for 30–60 seconds per side.'
+              }
+            ]
           },
           {
             name: 'End-Range Mobility (PAILs/RAILs)',
-            description: 'Active isometric strength at the absolute limits of joint range of motion to turn passive flexibility into usable mobility.'
+            school: 'Functional Range Conditioning · Mobility Science',
+            schoolType: 'rehab',
+            description: 'Active isometric strength at the absolute limits of joint range of motion to turn passive flexibility into usable mobility.',
+            exercises: [
+              {
+                name: '90/90 Hip PAILs/RAILs',
+                howTo: 'Sit with your front and back legs both bent at 90 degrees and lean your flat chest over the front shin until you feel a stretch. Ramp up to driving the front shin down into the floor for 10–15 seconds (PAILs), then immediately try to lift that same shin off the floor toward your chest for 10–15 seconds (RAILs).'
+              },
+              {
+                name: 'Shoulder CARs (Controlled Articular Rotations)',
+                howTo: 'Stand tall, lock down your ribs and core, and make the slowest, widest possible circle with one straight arm. Raise across the front, rotate the bicep away as you pass overhead, sweep behind you, and reverse—zero torso twisting or compensation.'
+              },
+              {
+                name: 'Seated Pancake PAILs/RAILs',
+                howTo: 'Sit with legs straddled wide and fold forward with a long spine until reaching your end range. Press your heels down into the floor isometrically for 10–15 seconds, then immediately contract your hip flexors and abs to pull your chest deeper for another 10–15 seconds.'
+              }
+            ]
           },
           {
             name: 'Micro-Joint Prehab',
-            description: 'Direct, targeted loading of neglected armor points—wrists, forearms/grip, neck, rotator cuff, tibialis anterior, intrinsic foot muscles (short foot), and knees-over-toes work.'
+            school: 'Modern Science · Prehab & Longevity',
+            schoolType: 'rehab',
+            description: 'Direct, targeted loading of neglected armor points—wrists, forearms/grip, neck, rotator cuff, tibialis anterior, intrinsic foot muscles (short foot), and knees-over-toes work.',
+            exercises: [
+              {
+                name: 'Tibialis Raise',
+                howTo: 'Lean your back against a wall with heels stepped 12–24 inches forward and legs straight. Pull your toes up sharply toward your shins as high as possible, pause briefly at peak contraction, and lower slowly for 15–25 controlled reps.'
+              },
+              {
+                name: 'Short Foot Exercise',
+                howTo: 'Stand or sit barefoot with feet flat. Without curling your toes, actively draw the ball of your foot toward your heel to lift and stiffen your arch. Hold for 5–10 seconds, relax, and repeat 10–12 times per foot.'
+              },
+              {
+                name: '4-Way Isometric Neck Hold',
+                howTo: 'Place your palm against your forehead, back of head, and each side in turn. Press your head gently-to-moderately into your hand while keeping the neck strictly neutral with no movement. Hold 10–15 seconds per direction.'
+              }
+            ]
           },
           {
             name: 'Loaded Mobility & Dynamic Flexibility',
-            description: 'Full-ROM strength training (e.g., pancake good mornings, Jefferson curls, deep Cossack squats) to unlock range while maintaining stability.'
+            school: 'Modern Science · Gymnastics & Mobility',
+            schoolType: 'movement',
+            description: 'Full-ROM strength training (e.g., pancake good mornings, Jefferson curls, deep Cossack squats) to unlock range while maintaining stability.',
+            exercises: [
+              {
+                name: 'Jefferson Curl',
+                howTo: 'Stand on a sturdy box holding a very light weight (5–15 lb). Tuck your chin and deliberately articulate your spine downward one vertebra at a time until your hands pass below your toes. Reverse slowly from the lower back up to standing.'
+              },
+              {
+                name: 'Deep Cossack Squat',
+                howTo: 'Take a wide stance and sit your hips deep down over one heel while keeping that foot flat and the opposite leg straight with toes pointing up. Stay upright, hold the bottom for 1–2 seconds, then drive across smoothly to the other side.'
+              },
+              {
+                name: 'ATG Split Squat',
+                howTo: 'Place your front foot slightly elevated if needed and lunge forward so your front knee travels far past your toes and your hamstring fully covers your calf. Keep the back leg straight and torso tall, pause at full depth, then drive smoothly back up.'
+              }
+            ]
           }
         ]
       },
@@ -128,19 +289,83 @@
         items: [
           {
             name: 'Balance & Proprioception',
-            description: 'Single-leg work, unstable surfaces, beam/rail walks, and barefoot training to sharpen spatial awareness and stabilizer firing.'
+            school: 'Modern Science · Motor Control',
+            schoolType: 'movement',
+            description: 'Single-leg work, unstable surfaces, beam/rail walks, and barefoot training to sharpen spatial awareness and stabilizer firing.',
+            exercises: [
+              {
+                name: 'Single-Leg Balance (Eyes Closed)',
+                howTo: 'Stand barefoot on one leg with a soft knee and tall posture. Close your eyes and actively stabilize through your arch, ankle, and hip without hopping for 30–60 seconds per side.'
+              },
+              {
+                name: 'Barefoot Beam / Rail Walk',
+                howTo: 'Walk slowly heel-to-toe along a low curb, narrow wooden beam, or rail. Keep your gaze ahead (not at your feet), breathe steadily, and pause mid-step to control each transition forwards, backwards, and sideways.'
+              },
+              {
+                name: 'Single-Leg Airplane',
+                howTo: 'Stand on one leg, hinge forward until your torso and back leg are parallel to the floor, and slowly open your pelvis away from the standing hip (externally rotating) before closing it back down under control.'
+              }
+            ]
           },
           {
             name: 'Agility & Deceleration',
-            description: 'Multi-planar cutting, braking, and rapid direction changes to protect connective tissue and improve reactive footwork.'
+            school: 'Modern Science · Athletic Performance',
+            schoolType: 'science',
+            description: 'Multi-planar cutting, braking, and rapid direction changes to protect connective tissue and improve reactive footwork.',
+            exercises: [
+              {
+                name: 'Snap-Down to Stick',
+                howTo: 'Start tall on the balls of your feet with arms overhead. Rip your arms down and drop fast into an athletic quarter-squat stance, freezing instantly with hips back, knees stable, and zero wobble. Hold 2 seconds before resetting.'
+              },
+              {
+                name: '5-10-5 Pro Agility Shuttle',
+                howTo: 'Start straddling a center line in a low stance. Sprint 5 yards to one side and touch the line low, plant hard and sprint 10 yards across to touch the opposite line, then accelerate 5 yards back through the middle.'
+              },
+              {
+                name: 'Lateral Bound & Stick',
+                howTo: 'Push off explosively sideways from one leg to land across on the opposite foot. Absorb the impact quietly into your hip and knee, sticking the landing completely still for 2 seconds before bounding back.'
+              }
+            ]
           },
           {
             name: 'Locomotion & Crawling (Animal Flow)',
-            description: 'Bear crawls, crab walks, and ground transitions to link cross-body coordination, shoulder stability, and hip mobility.'
+            school: 'Primal Movement · Capoeira & Groundwork',
+            schoolType: 'movement',
+            description: 'Bear crawls, crab walks, and ground transitions to link cross-body coordination, shoulder stability, and hip mobility.',
+            exercises: [
+              {
+                name: 'Beast Crawl (Bear Crawl)',
+                howTo: 'Start on hands and toes with knees hovering 1 inch off the floor and a flat back. Move the opposite hand and foot forward together in small, quiet steps while keeping your hips level—imagine balancing a cup of water on your lower back.'
+              },
+              {
+                name: 'Crab Walk',
+                howTo: 'Sit with hands planted behind you (fingers angled slightly out or back) and feet flat in front. Lift your hips slightly off the ground, keep your chest open, and move opposite hand and foot together forward and backward.'
+              },
+              {
+                name: 'Kick-Through Transition',
+                howTo: 'From the hovering beast position, lift your right hand and thread your left leg underneath your body, extending it straight out to the right while keeping your hips low. Return crisply to center and switch sides.'
+              }
+            ]
           },
           {
             name: 'Rotational & Anti-Rotational Core',
-            description: 'Pallof presses, heavy landmine rotations, and hanging leg raises to transfer force cleanly between the lower and upper body.'
+            school: 'Modern Science · Sports Biomechanics',
+            schoolType: 'science',
+            description: 'Pallof presses, heavy landmine rotations, and hanging leg raises to transfer force cleanly between the lower and upper body.',
+            exercises: [
+              {
+                name: 'Pallof Press',
+                howTo: 'Stand sideways to a cable or band anchored at chest height and hold the handle against your sternum. Press your hands straight out in front of you and hold 1–2 seconds while resisting the pull trying to twist your torso. Return slowly and repeat.'
+              },
+              {
+                name: 'Landmine Rotation',
+                howTo: 'Hold the end of an anchored barbell with straight arms at chest height, feet wider than shoulder width. Pivot your back foot and drive the bar in a smooth arc from one hip up across your chest to the opposite hip using your hips and core.'
+              },
+              {
+                name: 'Hanging Leg Raise',
+                howTo: 'Hang cleanly from a pull-up bar with shoulders slightly active. Brace your abs and curl your pelvis upward to bring your legs as high as possible without swinging, then lower slowly under control.'
+              }
+            ]
           }
         ]
       },
@@ -151,19 +376,83 @@
         items: [
           {
             name: 'Zone 2 Aerobic Base',
-            description: 'Long, steady-state endurance work to expand mitochondrial density, stroke volume, and recovery capacity between hard sessions.'
+            school: 'Modern Science · Aerobic Physiology',
+            schoolType: 'science',
+            description: 'Long, steady-state endurance work to expand mitochondrial density, stroke volume, and recovery capacity between hard sessions.',
+            exercises: [
+              {
+                name: 'Steady Nasal-Only Easy Run',
+                howTo: 'Run at a conversational pace where you can breathe strictly through your nose the entire time (roughly 60–70% max heart rate). Maintain an even cadence for 35–60+ minutes without drifting into heavy panting.'
+              },
+              {
+                name: 'Zone 2 Stationary Bike / Assault Bike',
+                howTo: 'Set a steady, moderate resistance and spin smoothly at 75–90 RPM so your effort feels sustainable indefinitely (around a 3–4/10 exertion). Hold constant output for 45–60 minutes.'
+              },
+              {
+                name: 'Incline Ruck / Brisk Uphill Walk',
+                howTo: 'Walk on a treadmill incline (6–12%) or steady hill at a brisk pace, optionally wearing a light pack (10–20% bodyweight). Keep posture tall and heart rate locked smoothly inside your aerobic Zone 2.'
+              }
+            ]
           },
           {
             name: 'VO2 Max / Anaerobic Intervals',
-            description: 'High-intensity interval training (HIIT) to push maximal oxygen uptake and lactate clearance.'
+            school: 'Modern Science · VO₂ Max Adaptations',
+            schoolType: 'science',
+            description: 'High-intensity interval training (HIIT) to push maximal oxygen uptake and lactate clearance.',
+            exercises: [
+              {
+                name: 'Norwegian 4×4 Protocol',
+                howTo: 'After warming up, work hard for 4 minutes at ~85–95% of max heart rate (running, rowing, or cycling), then recover actively at an easy pace for 3 minutes. Repeat for 4 total hard rounds.'
+              },
+              {
+                name: 'Air Bike 30/30 Intervals',
+                howTo: 'Push hard for 30 seconds at near-peak sustainable output, then coast very lightly for 30 seconds to partially recover. Repeat 8–12 consecutive rounds until heart rate stays near ceiling.'
+              },
+              {
+                name: 'Hill Repeat Sprints (60–90s)',
+                howTo: 'Find a moderate slope and run hard upward for 60–90 seconds maintaining strong knee drive and arm swing. Walk slowly all the way back down as active recovery before launching the next rep (4–6 rounds).'
+              }
+            ]
           },
           {
             name: 'Alactic / Repeat Sprint Power',
-            description: 'Short, max-effort bursts (under 10 seconds) with full recovery to build peak speed without accumulating heavy fatigue.'
+            school: 'Modern Science · Sprint & Track Science',
+            schoolType: 'science',
+            description: 'Short, max-effort bursts (under 10 seconds) with full recovery to build peak speed without accumulating heavy fatigue.',
+            exercises: [
+              {
+                name: 'Flying 20m Sprint',
+                howTo: 'Accelerate smoothly over a 20–30 meter build-up zone, then hit absolute maximum velocity for the next 20 meters with tall posture and fast ground contacts. Rest 3–5 minutes completely before repeating.'
+              },
+              {
+                name: '10-Second Max-Effort Bike Burst',
+                howTo: 'From a rolling start, stand or stay seated and unleash absolute 100% power for 8–10 seconds. Stop completely and rest 2–3 minutes so phosphocreatine stores refill before the next round (4–6 reps).'
+              },
+              {
+                name: 'Steep Hill 10-Second Sprint',
+                howTo: 'Sprint all-out up a steep hill for 6–10 seconds, focusing on aggressive horizontal drive. Walk slowly back down and take a full 2–3 minutes of rest before going again.'
+              }
+            ]
           },
           {
             name: 'Respiratory & Breathwork',
-            description: 'Nasal-only conditioning, CO2 tolerance holds (apnea walks), and inspiratory muscle training to delay respiratory fatigue and control nervous system state.'
+            school: 'Applied Breathwork · Freediving & Physiology',
+            schoolType: 'breath',
+            description: 'Nasal-only conditioning, CO2 tolerance holds (apnea walks), and inspiratory muscle training to delay respiratory fatigue and control nervous system state.',
+            exercises: [
+              {
+                name: 'CO₂ Tolerance Apnea Walk',
+                howTo: 'Take a normal relaxed inhale and exhale through your nose, pinch your nose shut (or hold softly), and walk at a calm pace until you feel a strong urge to breathe. Release and recover strictly with calm nasal breaths before repeating 3–5 times.'
+              },
+              {
+                name: 'Nasal-Only Moderate Conditioning',
+                howTo: 'Perform a moderate run, row, or circuit with your mouth gently closed the entire time. If you feel forced to open your mouth, drop the pace until nasal breathing regains control.'
+              },
+              {
+                name: 'Inspiratory Muscle Training (IMT)',
+                howTo: 'Using a resistive breathing trainer (or straw with controlled resistance), inhale forcefully through your diaphragm for 2 seconds against load, then exhale slowly and completely. Perform 2 sets of 30 breaths daily.'
+              }
+            ]
           }
         ]
       },
@@ -174,23 +463,103 @@
         items: [
           {
             name: 'Cortical Bone Conditioning',
-            description: 'Progressive, repetitive micro-impacts (shins, forearms, knuckles on heavy bags/dense surfaces) to trigger bone remodeling and density over time.'
+            school: 'Shaolin Kung Fu · Iron Body',
+            schoolType: 'shaolin',
+            description: 'Progressive, repetitive micro-impacts (shins, forearms, knuckles on heavy bags/dense surfaces) to trigger bone remodeling and density over time.',
+            exercises: [
+              {
+                name: 'Heavy Bag Shin Conditioning',
+                howTo: 'Deliver low-to-moderate power round kicks connecting with the lower shin bone against a dense heavy bag. Start with light, rhythmic sets (50–100 taps per leg) and gradually build intensity over months—never bruise deeply or hit sharp metal.'
+              },
+              {
+                name: 'Three-Star Forearm Striking (San Xing)',
+                howTo: 'With a partner (or a wrapped wooden dummy), lightly clash the outer, inner, and top edges of the forearms together in a calm rhythmic sequence. Gradually increase contact firmness only after soreness fades completely.'
+              },
+              {
+                name: 'Makiwara / Padded Knuckle Tapping',
+                howTo: 'Form a tight fist with your wrist straight and strike a padded board or firm canvas bag with your first two knuckles (index and middle). Focus on bone alignment and controlled recoil, progressing volume slowly.'
+              }
+            ]
           },
           {
             name: 'Nerve Desensitization',
-            description: 'Gradual impact exposure to blunt the pain response on common strike/contact zones (shins, forearms, ribs, palms).'
+            school: 'Traditional Martial Arts · Muay Thai & Shaolin',
+            schoolType: 'shaolin',
+            description: 'Gradual impact exposure to blunt the pain response on common strike/contact zones (shins, forearms, ribs, palms).',
+            exercises: [
+              {
+                name: 'Rattan Stick / Dowel Tapping',
+                howTo: 'Lightly and evenly tap the shins, forearms, ribs, and outer thighs with a flexible rattan stick or lightly padded dowel while exhaling sharply on contact. Keep it brisk and tingling—never painful enough to damage tissue.'
+              },
+              {
+                name: 'Medicine Ball Core & Rib Drops',
+                howTo: 'Lie on your back or stand braced while you or a partner drops or tosses a firm medicine ball onto your braced abs and obliques. Exhale crisply as it hits so you train staying composed under sting and compression.'
+              },
+              {
+                name: 'Graduated Palm & Forearm Slapping',
+                howTo: 'Use open palms to deliver rhythmic, stinging slaps across the opposite forearm, chest, and outer thighs, building circulation and conditioning skin and superficial nerve endings to tolerate sudden contact.'
+              }
+            ]
           },
           {
             name: 'Muscular Impact Bracing',
-            description: 'Dynamic tensing on contact—bracing the core, traps, and obliques milliseconds before impact to disperse force.'
+            school: 'Shaolin Iron Shirt · Combat Sports',
+            schoolType: 'shaolin',
+            description: 'Dynamic tensing on contact—bracing the core, traps, and obliques milliseconds before impact to disperse force.',
+            exercises: [
+              {
+                name: 'Partner Body-Shot Conditioning',
+                howTo: 'Stand in a balanced guard and have a partner throw controlled, rhythmic punches to your braced midsection, ribs, and shoulders. Stay completely loose between shots, then flash-tense your core with a sharp short exhale the instant of impact.'
+              },
+              {
+                name: 'Horse Stance (Ma Bu) Dynamic Packing',
+                howTo: 'Sink deep into a wide horse stance with weight rooted. Take a calm inhale deep into your lower belly, then snap into a brief full-body brace—abs, lats, traps, and quads—on a sharp exhale, mimicking Iron Shirt Qi Gung impact packing.'
+              },
+              {
+                name: 'Reactive Trap & Neck Shrug Brace',
+                howTo: 'While lightly moving, briefly cue yourself to clamp your chin down, shrug your traps up, and lock your jaw on command for 0.5 seconds before immediately relaxing. Trains reflexive protection against high-angle impacts.'
+              }
+            ]
           },
           {
             name: 'Grip & Hand Hardening',
-            description: 'Sand/rice bucket work, knuckle push-ups on hard surfaces, and claw/pinch gripping to thicken skin and reinforce small hand bones and ligaments.'
+            school: 'Shaolin Iron Palm · Old-School Strength',
+            schoolType: 'shaolin',
+            description: 'Sand/rice bucket work, knuckle push-ups on hard surfaces, and claw/pinch gripping to thicken skin and reinforce small hand bones and ligaments.',
+            exercises: [
+              {
+                name: 'Rice / Sand Bucket Drilling',
+                howTo: 'Plunge both hands deep into a bucket filled with uncooked rice or sand. Squeeze tightly, open fingers fully against resistance, twist wrists in circles, and grab handfuls rapidly for 2–5 minutes to bulletproof fingers, wrists, and forearms.'
+              },
+              {
+                name: 'Hard-Surface Knuckle Push-Ups',
+                howTo: 'Support your push-up plank on your first two knuckles with wrists completely straight and neutral (no buckling). Start on carpet or a thin mat before gradually progressing to hardwood, performing slow, controlled reps.'
+              },
+              {
+                name: 'Plate Pinch / Claw Hold',
+                howTo: 'Grip two smooth weight plates together (or a thick block) using only your fingertips and thumb in a claw shape. Lift to waist height and hold with shoulders packed until grip fatigues, building dense hand and tendon strength.'
+              }
+            ]
           },
           {
             name: 'Spear Hand Training',
-            description: 'Progressive thrusting and conditioning of aligned fingertips (e.g., into beans, rice, or sand) to strengthen finger tendons, ligaments, and knuckle alignment for structural rigidity.'
+            school: 'Shaolin Kung Fu · Iron Finger',
+            schoolType: 'shaolin',
+            description: 'Progressive thrusting and conditioning of aligned fingertips (e.g., into beans, rice, or sand) to strengthen finger tendons, ligaments, and knuckle alignment for structural rigidity.',
+            exercises: [
+              {
+                name: 'Bean / Rice Bucket Spear Thrusts',
+                howTo: 'Align your fingers tightly side-by-side with slight natural bend and thumb tucked cleanly across the palm. Thrust gently and straight downward into dry beans or uncooked rice (never start with gravel or sand), resetting smoothly for 50–100 reps per hand.'
+              },
+              {
+                name: 'Wall Fingertip Push-Ups (Progression)',
+                howTo: 'Stand facing a wall with arms extended, pressing firmly through all five arched fingertips (never hyperextending backward). Lean in and press away under control, advancing gradually to lower inclines only after months of tendon adaptation.'
+              },
+              {
+                name: 'Rubber Band Finger Extension',
+                howTo: 'Wrap a thick rubber band or extensor ring around the tips of all five fingers. Open your hand forcefully against the band resistance to balance out heavy thrusting and gripping work, performing 20–30 slow reps per set.'
+              }
+            ]
           }
         ]
       },
@@ -201,19 +570,83 @@
         items: [
           {
             name: 'Loaded Carries & Odd-Object Training',
-            description: "Farmer's walks, Zercher carries, and sandbag work to build real-world bracing, grip, and asymmetric stability."
+            school: 'Strongman · Tactical Conditioning',
+            schoolType: 'tactical',
+            description: "Farmer's walks, Zercher carries, and sandbag work to build real-world bracing, grip, and asymmetric stability.",
+            exercises: [
+              {
+                name: "Heavy Farmer's Walk",
+                howTo: 'Pick up heavy dumbbells, kettlebells, or farmer handles at your sides with a flat back. Pull shoulders down and slightly back, brace your trunk, and walk briskly with short, quick steps for 30–50 meters without letting the weights sway.'
+              },
+              {
+                name: 'Sandbag Bearhug Carry',
+                howTo: 'Wrap both arms tightly around a heavy sandbag against your chest and clasp your hands together. Lean slightly back to keep the bag high on your sternum, take steady deliberate steps, and breathe shallowly behind a tight brace.'
+              },
+              {
+                name: 'Suitcase Carry',
+                howTo: 'Hold a single heavy dumbbell or kettlebell in one hand only. Walk slowly for 25–40 meters while keeping your shoulders and hips perfectly level—fighting the urge to lean sideways—then switch hands.'
+              }
+            ]
           },
           {
             name: 'Thermal Conditioning',
-            description: 'Sauna/heat acclimation and cold immersion to improve vascular plasticity, heat-shock protein response, and stress tolerance.'
+            school: 'Modern Science · Hormetic Physiology',
+            schoolType: 'science',
+            description: 'Sauna/heat acclimation and cold immersion to improve vascular plasticity, heat-shock protein response, and stress tolerance.',
+            exercises: [
+              {
+                name: 'Dry Sauna Protocol',
+                howTo: 'Sit in a dry sauna heated to 80–95°C (175–205°F) for 15–20 minutes, focusing on calm nasal breathing and full hydration before and after. Build duration gradually over several weeks.'
+              },
+              {
+                name: 'Cold Plunge / Immersion',
+                howTo: 'Step into cold water (5–15°C / 40–60°F) up to your neck. Ride out the initial gasp reflex by switching immediately to slow, controlled exhales through your mouth or nose, staying for 2–4 minutes.'
+              },
+              {
+                name: 'Contrast Shower / Bath',
+                howTo: 'Alternate 2–3 minutes of very hot water with 30–60 seconds of cold water for 3–5 rounds, always ending on cold if your goal is alertness and vascular toning.'
+              }
+            ]
           },
           {
             name: 'Sensory-Motor Integration',
-            description: 'Dual-task physical drills (maintaining balance or footwork while tracking visual targets) to bridge physical readiness with live reaction.'
+            school: 'Modern Science · Neuro-Athletic Training',
+            schoolType: 'movement',
+            description: 'Dual-task physical drills (maintaining balance or footwork while tracking visual targets) to bridge physical readiness with live reaction.',
+            exercises: [
+              {
+                name: 'Single-Leg Ball Toss & Track',
+                howTo: 'Balance barefoot on one leg while catching and throwing a tennis ball against a wall (or with a partner). Shift your gaze smoothly to track the ball from hand to wall to hand without losing foot stability.'
+              },
+              {
+                name: 'Reaction Drop Catch',
+                howTo: 'Have a partner hold two tennis balls out at shoulder height and randomly drop one without warning. Stay in a loose athletic stance and explode to catch it before the second bounce—or add a lateral step cue.'
+              },
+              {
+                name: 'Dual-Task Footwork Drill',
+                howTo: 'Perform simple jump rope or quick ladder footwork while reciting backwards numbers, calling out colored cards held up by a partner, or tracking a moving target with your eyes.'
+              }
+            ]
           },
           {
             name: 'Fall Safety & Ground Agility',
-            description: 'Tumbling, breakfalls, and rolling mechanics to disperse impact safely and adapt spatially to the ground.'
+            school: 'Judo & Gymnastics · Ukemi',
+            schoolType: 'combat',
+            description: 'Tumbling, breakfalls, and rolling mechanics to disperse impact safely and adapt spatially to the ground.',
+            exercises: [
+              {
+                name: 'Backward Breakfall (Ushiro Ukemi)',
+                howTo: 'Start from a deep squat with chin glued firmly to your chest (never let the head whip back). Roll smoothly across your rounded upper back and slap both straight arms firmly onto the mat at a 45-degree angle just before your shoulders hit.'
+              },
+              {
+                name: 'Forward Shoulder Roll (Mae Ukemi)',
+                howTo: 'Step forward into a lunge, curve your lead arm across like a wheel toward the opposite hip, tuck your chin sideways, and roll diagonally from the outer shoulder smoothly across the back to the opposite hip—coming back to your feet.'
+              },
+              {
+                name: 'Side Breakfall (Yoko Ukemi)',
+                howTo: 'From kneeling or standing, tuck your chin, sweep one leg across your body, and land along your rounded side with the lower arm slapping flat at a 45-degree angle to disperse shock away from your ribs and hip.'
+              }
+            ]
           }
         ]
       },
@@ -224,29 +657,119 @@
         items: [
           {
             name: 'Down-Regulation Drills',
-            description: 'Post-effort physiological sighs, extended-exhale breathing (e.g., 4s in, 8s out), or humming immediately after heavy sets to trigger parasympathetic recovery.'
+            school: 'Modern Science · Clinical Breathwork',
+            schoolType: 'breath',
+            description: 'Post-effort physiological sighs, extended-exhale breathing (e.g., 4s in, 8s out), or humming immediately after heavy sets to trigger parasympathetic recovery.',
+            exercises: [
+              {
+                name: 'Double-Inhale Physiological Sigh',
+                howTo: 'Take a deep inhale through your nose until your lungs feel full, sneak in a short second top-off sip of air through the nose, then let out one long, unforced exhale through your mouth. Repeat 3–5 times right after intense effort.'
+              },
+              {
+                name: '4–8 Extended Exhale Breathing',
+                howTo: 'Inhale quietly through your nose into your belly for 4 seconds, then exhale smoothly and slowly for 8 full seconds (through nose or softly pursed lips). Continue for 2–5 minutes to slow heart rate and shift into recovery.'
+              },
+              {
+                name: 'Humming Exhale (Bhramari)',
+                howTo: 'Inhale comfortably through your nose, keep your lips gently closed, and hum steadily on a long exhale until lungs empty softly. Repeat 6–10 rounds to stimulate vagal tone and calm post-training arousal.'
+              }
+            ]
           },
           {
             name: 'HRV Biofeedback & Resonance Breathing',
-            description: 'Paced breathing at ~5–6 breaths per minute to train baroreflex sensitivity and raise baseline heart rate variability.'
+            school: 'Modern Science · Biofeedback & Psychophysiology',
+            schoolType: 'breath',
+            description: 'Paced breathing at ~5–6 breaths per minute to train baroreflex sensitivity and raise baseline heart rate variability.',
+            exercises: [
+              {
+                name: '5.5-Second Resonance Breathing',
+                howTo: 'Set a gentle timer or visual pacer to inhale through the nose for 5.5 seconds and exhale smoothly for 5.5 seconds (no pauses). Maintain soft, effortless belly expansion for 10–15 minutes daily.'
+              },
+              {
+                name: 'Box Breathing (4–4–4–4)',
+                howTo: 'Inhale calmly through the nose for 4 seconds, hold full gently for 4 seconds, exhale smoothly for 4 seconds, and hold empty calmly for 4 seconds. Repeat for 3–5 minutes to steady mental focus and autonomic balance.'
+              },
+              {
+                name: 'Paced Recovery Breathing (HRV App)',
+                howTo: 'Pair a chest strap or optical sensor with an HRV biofeedback app and fine-tune your breath cadence between 4.5 and 6.5 breaths per minute until your heart rate waves synchronize cleanly with your inhale and exhale.'
+              }
+            ]
           },
           {
             name: 'Controlled Stress Inoculation',
-            description: 'Cyclic hyperventilation, cold plunges, or sudden stimuli to practice staying calm and physically loose while adrenaline spikes.'
+            school: 'Tactical Physiology · Stress Conditioning',
+            schoolType: 'tactical',
+            description: 'Cyclic hyperventilation, cold plunges, or sudden stimuli to practice staying calm and physically loose while adrenaline spikes.',
+            exercises: [
+              {
+                name: 'Cyclic Hyperventilation + Hold',
+                howTo: 'Seated or lying down safely (never in water), take 25–30 deep, brisk inhales with relaxed passive exhales. On the last breath, exhale softly and hold comfortably while scanning your body to stay totally relaxed. Take one deep recovery inhale and hold 15 seconds.'
+              },
+              {
+                name: 'Cold Shock Calmness Drill',
+                howTo: 'Enter cold water or turn the shower fully cold. Notice the adrenaline spike and urge to gasp or tense your shoulders; deliberately drop your shoulders, soften your jaw, and force slow steady exhales until breathing calms.'
+              },
+              {
+                name: 'Timed Breath-Hold During Light Effort',
+                howTo: 'While performing light bodyweight squats or slow shadowboxing, exhale calmly and hold briefly while keeping your face relaxed and movements smooth. Release calmly when tension rises, training composure under air hunger.'
+              }
+            ]
           },
           {
             name: 'Heart Rate Recovery (HRR) Conditioning',
-            description: 'Training the drop-off speed of heart rate in the first 60 seconds after peaking.'
+            school: 'Modern Science · Cardiorespiratory Conditioning',
+            schoolType: 'science',
+            description: 'Training the drop-off speed of heart rate in the first 60 seconds after peaking.',
+            exercises: [
+              {
+                name: 'Peak-and-Drop Intervals',
+                howTo: 'Push hard for 60 seconds on a bike, rower, or run until your heart rate climbs high. Immediately stop, stand or sit tall, close your mouth, and use slow nasal exhales to drive your heart rate down as fast as possible for 60 seconds. Track the BPM drop.'
+              },
+              {
+                name: 'Supine Feet-Elevated Recovery',
+                howTo: 'Right after a brutal conditioning finisher, lie on your back with calves resting up on a bench or box. Place one hand on your belly and breathe smoothly with extended exhales for 2 minutes to accelerate venous return and heart rate drop.'
+              },
+              {
+                name: 'Repeat HRR Threshold Sets',
+                howTo: 'Perform a hard burst until hitting a target HR (e.g., 165–175 bpm). Your next interval does not start until nasal-only recovery brings your HR down to a chosen floor (e.g., 120 bpm)—rewarding faster autonomic recovery.'
+              }
+            ]
           },
           {
             name: 'Tonic-Phasic Switching (Tension to Slack)',
-            description: 'Deliberately snapping from 100% full-body muscular tension to complete physical limpness on command.'
+            school: 'Internal Martial Arts · Combat Sports',
+            schoolType: 'combat',
+            description: 'Deliberately snapping from 100% full-body muscular tension to complete physical limpness on command.',
+            exercises: [
+              {
+                name: 'Instant Squeeze-to-Melt Drill',
+                howTo: 'Standing tall, inhale sharply and lock every muscle in your body at 100% tension—fists, glutes, quads, abs, lats—for 3–5 seconds. On a sharp exhale cue, instantly drop everything into dead-weight slack with loose arms and soft shoulders.'
+              },
+              {
+                name: 'Progressive Muscle Contrast',
+                howTo: 'Lying on the floor, isolate and maximally tense one group at a time (feet, calves, quads, fists, shoulders, face) for 5 seconds, then completely let go on the exhale for 10 seconds to sharpen awareness of residual hidden tension.'
+              },
+              {
+                name: 'Snap-Strike to Loose Guard',
+                howTo: 'Shadowbox keeping your shoulders, arms, and hands completely heavy and loose like wet ropes. Explode into a crisp fast punch that locks solidly for a split second at full extension, then immediately snap back to complete relaxation.'
+              }
+            ]
           }
         ]
       }
     ];
 
     let activeView = 'all';
+    const openPillars = new Set();
+    const openExercises = new Set();
+
+    function chevronSvg(extraClass = '') {
+      return `
+        <svg class="chevron w-4 h-4 shrink-0 text-[#94a3b8] ${extraClass}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 7.5L10 12.5L15 7.5" />
+        </svg>
+      `;
+    }
 
     function renderTabs() {
       const tabsEl = document.getElementById('pillar-tabs');
@@ -272,9 +795,44 @@
       tabsEl.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
           activeView = btn.dataset.id;
+          if (activeView !== 'all') {
+            openPillars.add(activeView);
+          }
           renderTabs();
+          renderControls();
           renderContent();
         });
+      });
+    }
+
+    function renderControls() {
+      const bar = document.getElementById('controls-bar');
+      if (activeView !== 'all') {
+        bar.innerHTML = '';
+        bar.className = 'hidden';
+        return;
+      }
+
+      bar.className = 'mb-4 flex items-center justify-end gap-2';
+      const allOpen = openPillars.size === PILLARS.length;
+      bar.innerHTML = `
+        <button
+          type="button"
+          id="toggle-all-btn"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#141820] border border-[#262c38] text-[#94a3b8] hover:text-[#f8fafc] hover:border-[#d97706] transition-colors cursor-pointer"
+        >
+          ${allOpen ? 'Collapse all pillars' : 'Expand all pillars'}
+        </button>
+      `;
+
+      document.getElementById('toggle-all-btn').addEventListener('click', () => {
+        if (openPillars.size === PILLARS.length) {
+          openPillars.clear();
+        } else {
+          PILLARS.forEach(p => openPillars.add(p.id));
+        }
+        renderControls();
+        renderContent();
       });
     }
 
@@ -284,31 +842,127 @@
         ? PILLARS
         : PILLARS.filter(p => p.id === activeView);
 
-      area.innerHTML = visiblePillars.map(pillar => `
-        <section class="space-y-4">
-          <div class="flex items-baseline justify-between border-b border-[#262c38] pb-2.5">
-            <h2 class="text-lg sm:text-xl font-bold text-[#f8fafc] tracking-tight">
-              <span class="text-[#f59e0b] mr-1.5">•</span>${pillar.title}
-            </h2>
-            <span class="text-xs text-[#94a3b8] shrink-0 ml-4">${pillar.items.length} modalities</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            ${pillar.items.map(item => `
-              <div class="p-4 sm:p-5 rounded-xl bg-[#141820] border border-[#262c38] hover:border-[#d97706] transition-colors">
-                <h3 class="text-sm sm:text-base font-bold text-[#f8fafc]">
-                  ${item.name}
-                </h3>
-                <p class="mt-1.5 text-sm text-[#cbd5e1] leading-relaxed">
-                  ${item.description}
-                </p>
+      area.innerHTML = visiblePillars.map(pillar => {
+        const isOpen = activeView !== 'all' || openPillars.has(pillar.id);
+
+        return `
+          <section class="rounded-xl border border-[#262c38] bg-[#10141c] overflow-hidden">
+            <button
+              type="button"
+              data-pillar-toggle="${pillar.id}"
+              aria-expanded="${isOpen}"
+              class="w-full flex items-center justify-between gap-4 px-4 sm:px-5 py-4 text-left hover:bg-[#141820] transition-colors cursor-pointer"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-[#f59e0b] text-lg leading-none">•</span>
+                <h2 class="text-base sm:text-lg font-bold text-[#f8fafc] tracking-tight truncate">
+                  ${pillar.title}
+                </h2>
               </div>
-            `).join('')}
-          </div>
-        </section>
-      `).join('');
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="text-xs text-[#94a3b8]">${pillar.items.length} modalities</span>
+                ${chevronSvg()}
+              </div>
+            </button>
+
+            <div class="${isOpen ? 'block' : 'hidden'} border-t border-[#262c38] p-4 sm:p-5 bg-[#0b0d11]/40">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start">
+                ${pillar.items.map((item, itemIdx) => {
+                  const schoolClass = SCHOOL_STYLES[item.schoolType] || SCHOOL_STYLES.science;
+                  return `
+                    <article class="p-4 sm:p-5 rounded-xl bg-[#141820] border border-[#262c38] hover:border-[#3b4456] transition-colors flex flex-col gap-3">
+                      <div class="flex flex-col gap-2">
+                        <div class="flex items-start justify-between gap-2">
+                          <h3 class="text-sm sm:text-base font-bold text-[#f8fafc]">
+                            ${item.name}
+                          </h3>
+                        </div>
+                        <div>
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${schoolClass}">
+                            ${item.school}
+                          </span>
+                        </div>
+                        <p class="text-sm text-[#cbd5e1] leading-relaxed">
+                          ${item.description}
+                        </p>
+                      </div>
+
+                      <div class="pt-2 border-t border-[#262c38] space-y-1.5">
+                        <span class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#94a3b8] mb-2">
+                          Example Exercises
+                        </span>
+                        ${item.exercises.map((ex, exIdx) => {
+                          const exKey = `${pillar.id}-${itemIdx}-${exIdx}`;
+                          const exOpen = openExercises.has(exKey);
+                          return `
+                            <div class="rounded-lg border border-[#262c38] bg-[#0e1219] overflow-hidden">
+                              <button
+                                type="button"
+                                data-ex-toggle="${exKey}"
+                                aria-expanded="${exOpen}"
+                                class="w-full flex items-center justify-between gap-2 px-3 py-2 text-left text-xs sm:text-[13px] font-medium text-[#e2e8f0] hover:bg-[#1a202c] hover:text-[#f8fafc] transition-colors cursor-pointer"
+                              >
+                                <span>${ex.name}</span>
+                                ${chevronSvg('w-3.5 h-3.5')}
+                              </button>
+                              <div class="${exOpen ? 'block' : 'hidden'} px-3 py-2.5 border-t border-[#262c38] text-xs leading-relaxed text-[#94a3b8] bg-[#0b0d11]/60">
+                                ${ex.howTo}
+                              </div>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    </article>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      area.querySelectorAll('[data-pillar-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.pillarToggle;
+          if (activeView !== 'all') {
+            activeView = 'all';
+            openPillars.delete(id);
+            renderTabs();
+            renderControls();
+            renderContent();
+            return;
+          }
+          if (openPillars.has(id)) {
+            openPillars.delete(id);
+          } else {
+            openPillars.add(id);
+          }
+          renderControls();
+          renderContent();
+        });
+      });
+
+      area.querySelectorAll('[data-ex-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.exToggle;
+          if (openExercises.has(key)) {
+            openExercises.delete(key);
+          } else {
+            openExercises.add(key);
+          }
+          const expanded = openExercises.has(key);
+          btn.setAttribute('aria-expanded', String(expanded));
+          const panel = btn.nextElementSibling;
+          if (panel) {
+            panel.classList.toggle('hidden', !expanded);
+            panel.classList.toggle('block', expanded);
+          }
+        });
+      });
     }
 
     renderTabs();
+    renderControls();
     renderContent();
   </script>
 </body>
