@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Body Pamphlet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0d11;
+      color: #cbd5e1;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased flex flex-col bg-[#0b0d11] text-[#cbd5e1]">
+
+  <!-- Header -->
+  <header class="border-b border-[#262c38] bg-[#0b0d11]/95 backdrop-blur-sm sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5">
+      <div class="flex flex-col gap-1">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f59e0b]">
+          Reference Matrix
+        </span>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#f8fafc]">
+          The Generalist Physical Training Matrix
+        </h1>
+        <p class="text-xs sm:text-sm text-[#94a3b8]">
+          Broad-spectrum physical modalities across 7 core pillars.
+        </p>
+      </div>
+
+      <!-- Category Tabs -->
+      <nav aria-label="Training Pillars" class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div id="pillar-tabs" class="flex items-center gap-2"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Reading Area -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+    <div id="content-area" class="space-y-8"></div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-[#262c38] bg-[#0b0d11] py-5 mt-auto">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-xs text-[#94a3b8]">
+      Strength · Resilience · Control · Energy · Hardness · Adaptation · Autonomic Flexibility
+    </div>
+  </footer>
+
+  <script>
+    const PILLARS = [
+      {
+        id: '1',
+        short: '1. Force & Power',
+        title: '1. Force & Power',
+        items: [
+          {
+            name: 'Maximal Strength',
+            description: 'Low-rep heavy compound resistance training to maximize raw neural drive and force output.'
+          },
+          {
+            name: 'Hypertrophy',
+            description: 'Moderate-to-high rep resistance training to increase muscle cross-sectional area and structural reserve.'
+          },
+          {
+            name: 'Plyometrics & Reactive Power',
+            description: 'Depth drops, bounds, and explosive jumps to train the stretch-shortening cycle (SSC) and tendon stiffness.'
+          },
+          {
+            name: 'Ballistic / Speed-Strength',
+            description: 'Olympic lift variations, kettlebell swings, and medicine ball throws for maximum rate of force development (RFD).'
+          },
+          {
+            name: 'Strength Endurance',
+            description: 'High-rep calisthenics, heavy carries, and sled work to resist muscular fatigue under continuous load.'
+          }
+        ]
+      },
+      {
+        id: '2',
+        short: '2. Structural Armor',
+        title: '2. Structural Armor & Joints',
+        items: [
+          {
+            name: 'Isometric & Tendon Training',
+            description: 'Long-duration holds (e.g., Spanish squats, dead hangs, split squat holds) to increase tendon stiffness, load tolerance, and joint pain relief.'
+          },
+          {
+            name: 'End-Range Mobility (PAILs/RAILs)',
+            description: 'Active isometric strength at the absolute limits of joint range of motion to turn passive flexibility into usable mobility.'
+          },
+          {
+            name: 'Micro-Joint Prehab',
+            description: 'Direct, targeted loading of neglected armor points—wrists, forearms/grip, neck, rotator cuff, tibialis anterior, intrinsic foot muscles (short foot), and knees-over-toes work.'
+          },
+          {
+            name: 'Loaded Mobility & Dynamic Flexibility',
+            description: 'Full-ROM strength training (e.g., pancake good mornings, Jefferson curls, deep Cossack squats) to unlock range while maintaining stability.'
+          }
+        ]
+      },
+      {
+        id: '3',
+        short: '3. Movement & Control',
+        title: '3. Movement & Control',
+        items: [
+          {
+            name: 'Balance & Proprioception',
+            description: 'Single-leg work, unstable surfaces, beam/rail walks, and barefoot training to sharpen spatial awareness and stabilizer firing.'
+          },
+          {
+            name: 'Agility & Deceleration',
+            description: 'Multi-planar cutting, braking, and rapid direction changes to protect connective tissue and improve reactive footwork.'
+          },
+          {
+            name: 'Locomotion & Crawling (Animal Flow)',
+            description: 'Bear crawls, crab walks, and ground transitions to link cross-body coordination, shoulder stability, and hip mobility.'
+          },
+          {
+            name: 'Rotational & Anti-Rotational Core',
+            description: 'Pallof presses, heavy landmine rotations, and hanging leg raises to transfer force cleanly between the lower and upper body.'
+          }
+        ]
+      },
+      {
+        id: '4',
+        short: '4. Energy & Breath',
+        title: '4. Energy Systems & Breath',
+        items: [
+          {
+            name: 'Zone 2 Aerobic Base',
+            description: 'Long, steady-state endurance work to expand mitochondrial density, stroke volume, and recovery capacity between hard sessions.'
+          },
+          {
+            name: 'VO2 Max / Anaerobic Intervals',
+            description: 'High-intensity interval training (HIIT) to push maximal oxygen uptake and lactate clearance.'
+          },
+          {
+            name: 'Alactic / Repeat Sprint Power',
+            description: 'Short, max-effort bursts (under 10 seconds) with full recovery to build peak speed without accumulating heavy fatigue.'
+          },
+          {
+            name: 'Respiratory & Breathwork',
+            description: 'Nasal-only conditioning, CO2 tolerance holds (apnea walks), and inspiratory muscle training to delay respiratory fatigue and control nervous system state.'
+          }
+        ]
+      },
+      {
+        id: '5',
+        short: '5. Iron Body',
+        title: '5. Iron Body & Impact Hardening',
+        items: [
+          {
+            name: 'Cortical Bone Conditioning',
+            description: 'Progressive, repetitive micro-impacts (shins, forearms, knuckles on heavy bags/dense surfaces) to trigger bone remodeling and density over time.'
+          },
+          {
+            name: 'Nerve Desensitization',
+            description: 'Gradual impact exposure to blunt the pain response on common strike/contact zones (shins, forearms, ribs, palms).'
+          },
+          {
+            name: 'Muscular Impact Bracing',
+            description: 'Dynamic tensing on contact—bracing the core, traps, and obliques milliseconds before impact to disperse force.'
+          },
+          {
+            name: 'Grip & Hand Hardening',
+            description: 'Sand/rice bucket work, knuckle push-ups on hard surfaces, and claw/pinch gripping to thicken skin and reinforce small hand bones and ligaments.'
+          },
+          {
+            name: 'Spear Hand Training',
+            description: 'Progressive thrusting and conditioning of aligned fingertips (e.g., into beans, rice, or sand) to strengthen finger tendons, ligaments, and knuckle alignment for structural rigidity.'
+          }
+        ]
+      },
+      {
+        id: '6',
+        short: '6. Work Capacity',
+        title: '6. Work Capacity & Adaptation',
+        items: [
+          {
+            name: 'Loaded Carries & Odd-Object Training',
+            description: "Farmer's walks, Zercher carries, and sandbag work to build real-world bracing, grip, and asymmetric stability."
+          },
+          {
+            name: 'Thermal Conditioning',
+            description: 'Sauna/heat acclimation and cold immersion to improve vascular plasticity, heat-shock protein response, and stress tolerance.'
+          },
+          {
+            name: 'Sensory-Motor Integration',
+            description: 'Dual-task physical drills (maintaining balance or footwork while tracking visual targets) to bridge physical readiness with live reaction.'
+          },
+          {
+            name: 'Fall Safety & Ground Agility',
+            description: 'Tumbling, breakfalls, and rolling mechanics to disperse impact safely and adapt spatially to the ground.'
+          }
+        ]
+      },
+      {
+        id: '7',
+        short: '7. Autonomic Flexibility',
+        title: '7. Autonomic Flexibility & Nervous System',
+        items: [
+          {
+            name: 'Down-Regulation Drills',
+            description: 'Post-effort physiological sighs, extended-exhale breathing (e.g., 4s in, 8s out), or humming immediately after heavy sets to trigger parasympathetic recovery.'
+          },
+          {
+            name: 'HRV Biofeedback & Resonance Breathing',
+            description: 'Paced breathing at ~5–6 breaths per minute to train baroreflex sensitivity and raise baseline heart rate variability.'
+          },
+          {
+            name: 'Controlled Stress Inoculation',
+            description: 'Cyclic hyperventilation, cold plunges, or sudden stimuli to practice staying calm and physically loose while adrenaline spikes.'
+          },
+          {
+            name: 'Heart Rate Recovery (HRR) Conditioning',
+            description: 'Training the drop-off speed of heart rate in the first 60 seconds after peaking.'
+          },
+          {
+            name: 'Tonic-Phasic Switching (Tension to Slack)',
+            description: 'Deliberately snapping from 100% full-body muscular tension to complete physical limpness on command.'
+          }
+        ]
+      }
+    ];
+
+    let activeView = 'all';
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('pillar-tabs');
+      const tabs = [{ id: 'all', short: 'All' }, ...PILLARS];
+
+      tabsEl.innerHTML = tabs.map(tab => {
+        const active = activeView === tab.id;
+        return `
+          <button
+            type="button"
+            data-id="${tab.id}"
+            class="px-3.5 py-2 rounded-lg text-xs whitespace-nowrap transition-colors border cursor-pointer ${
+              active
+                ? 'bg-[#f59e0b] text-[#0b0d11] border-[#f59e0b] font-semibold'
+                : 'bg-[#141820] text-[#cbd5e1] border-[#262c38] hover:border-[#d97706] hover:text-[#f8fafc] font-medium'
+            }"
+          >
+            ${tab.short}
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeView = btn.dataset.id;
+          renderTabs();
+          renderContent();
+        });
+      });
+    }
+
+    function renderContent() {
+      const area = document.getElementById('content-area');
+      const visiblePillars = activeView === 'all'
+        ? PILLARS
+        : PILLARS.filter(p => p.id === activeView);
+
+      area.innerHTML = visiblePillars.map(pillar => `
+        <section class="space-y-4">
+          <div class="flex items-baseline justify-between border-b border-[#262c38] pb-2.5">
+            <h2 class="text-lg sm:text-xl font-bold text-[#f8fafc] tracking-tight">
+              <span class="text-[#f59e0b] mr-1.5">•</span>${pillar.title}
+            </h2>
+            <span class="text-xs text-[#94a3b8] shrink-0 ml-4">${pillar.items.length} modalities</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${pillar.items.map(item => `
+              <div class="p-4 sm:p-5 rounded-xl bg-[#141820] border border-[#262c38] hover:border-[#d97706] transition-colors">
+                <h3 class="text-sm sm:text-base font-bold text-[#f8fafc]">
+                  ${item.name}
+                </h3>
+                <p class="mt-1.5 text-sm text-[#cbd5e1] leading-relaxed">
+                  ${item.description}
+                </p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+    }
+
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>
