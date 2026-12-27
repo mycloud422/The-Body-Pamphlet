@@ -923,6 +923,62 @@
       });
     }
 
+    const PILLAR_ICONS = {
+      // 1. Force & Power — flexed bicep
+      '1': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7.5 18h8.2a4.3 4.3 0 0 0 4.3-4.3c0-2.1-1.5-3.8-3.5-4.2l-1.4-4.2a1.4 1.4 0 0 0-2.1-.7l-1.6 1.1c-.4.3-.4.9 0 1.2l1.4 1.1-.8 2.4c-1.8-.9-4.1-.5-5.3 1.2L5 14a3.2 3.2 0 0 0 2.5 4Z" />
+        <path d="M10.2 13.8c1-1.2 2.9-1.4 4.2-.6" />
+      </svg>`,
+      // 2. Energy & Breath — lungs
+      '2': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v7" />
+        <path d="M12 11l-2.5 1.8" />
+        <path d="M12 11l2.5 1.8" />
+        <path d="M9.5 7.5C6.8 7.8 4 11.1 4 15.2c0 2.2 1.2 3.8 2.9 3.8 1.9 0 3.1-1.5 3.1-3.8V10.5" />
+        <path d="M14.5 7.5c2.7.3 5.5 3.6 5.5 7.7 0 2.2-1.2 3.8-2.9 3.8-1.9 0-3.1-1.5-3.1-3.8V10.5" />
+      </svg>`,
+      // 3. Joints & Mobility — bone hinge with motion arc
+      '3': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.6" />
+        <path d="M12 9.4V4.5" />
+        <path d="M14 13.8l4 3.4" />
+        <path d="M6.8 15.8A6.5 6.5 0 0 1 7.6 6.4" />
+        <path d="M6.2 6.2l1.6.1-.2 1.6" />
+        <path d="M17.2 8.2a6.5 6.5 0 0 1 .9 4.5" />
+      </svg>`,
+      // 4. Movement & Control — 4-way agility arrows
+      '4': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v18" />
+        <path d="M3 12h18" />
+        <path d="M9.5 5.5L12 3l2.5 2.5" />
+        <path d="M9.5 18.5L12 21l2.5-2.5" />
+        <path d="M5.5 9.5L3 12l2.5 2.5" />
+        <path d="M18.5 9.5L21 12l-2.5 2.5" />
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+      </svg>`,
+      // 5. Work Capacity — kettlebell
+      '5': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8.5 8.5a3.5 3.5 0 1 1 7 0" />
+        <path d="M7.2 9.5h9.6l1.7 5.1a5.8 5.8 0 0 1-5.5 6.4h-2a5.8 5.8 0 0 1-5.5-6.4l1.7-5.1Z" />
+      </svg>`,
+      // 6. Autonomic Flexibility — heartbeat / neural pulse
+      '6': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12h3.5l2.2-5 3.6 10 2.5-7 1.7 2H21" />
+        <circle cx="12" cy="12" r="9.5" stroke-opacity="0.3" stroke-width="1.4" />
+      </svg>`,
+      // 7. Iron Body — armored shield
+      '7': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l7 3v5.5c0 4.5-3 8.1-7 9.5-4-1.4-7-5-7-9.5V6l7-3Z" />
+        <path d="M12 3v18" stroke-opacity="0.4" />
+        <path d="M8 10.5h8" stroke-opacity="0.4" />
+      </svg>`
+    };
+
+    function pillarBadge(id) {
+      const icon = PILLAR_ICONS[id] || '';
+      return `<span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#f59e0b]/10 border border-[#f59e0b]/25 text-[#f59e0b] flex items-center justify-center shrink-0">${icon}</span>`;
+    }
+
     function chevronSvg(extraClass = '') {
       return `
         <svg class="chevron w-4 h-4 shrink-0 text-[#94a3b8] ${extraClass}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1020,10 +1076,10 @@
               <button
                 type="button"
                 data-focus-pillar="${pillar.id}"
-                class="flex items-center gap-2 min-w-0 text-left group cursor-pointer"
+                class="flex items-center gap-2.5 min-w-0 text-left group cursor-pointer"
                 title="Focus ${pillar.title}"
               >
-                <span class="text-[#f59e0b] text-base leading-none shrink-0">•</span>
+                ${pillarBadge(pillar.id)}
                 <h2 class="text-sm sm:text-[15px] font-bold text-[#f8fafc] tracking-tight truncate group-hover:text-[#f59e0b] transition-colors">
                   ${pillar.title}
                 </h2>
@@ -1151,8 +1207,8 @@
               aria-expanded="${isOpen}"
               class="w-full flex items-center justify-between gap-4 px-4 sm:px-5 py-4 text-left hover:bg-[#141820] transition-colors cursor-pointer"
             >
-              <div class="flex items-center gap-2.5 min-w-0">
-                <span class="text-[#f59e0b] text-lg leading-none">•</span>
+              <div class="flex items-center gap-3 min-w-0">
+                ${pillarBadge(pillar.id)}
                 <h2 class="text-base sm:text-lg font-bold text-[#f8fafc] tracking-tight truncate">
                   ${pillar.title}
                 </h2>
