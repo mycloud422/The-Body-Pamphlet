@@ -73,7 +73,7 @@
             The Body Pamphlet
           </h1>
           <span class="hidden sm:inline text-[13px] text-[#71717a] truncate">
-            7 pillars of physical adaptation
+            6 pillars of physical adaptation
           </span>
         </div>
 
@@ -182,10 +182,8 @@
       '3': { top: 'border-t-emerald-400', badge: 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300', count: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40', tab: 'bg-emerald-500 text-[#09090b] border-emerald-400' },
       '4': { top: 'border-t-violet-500', badge: 'bg-violet-500/20 border-violet-400/50 text-violet-300', count: 'bg-violet-500/15 text-violet-300 border-violet-400/40', tab: 'bg-violet-500 text-white border-violet-400' },
       '5': { top: 'border-t-amber-400', badge: 'bg-amber-500/20 border-amber-400/50 text-amber-300', count: 'bg-amber-500/15 text-amber-300 border-amber-400/40', tab: 'bg-amber-500 text-[#09090b] border-amber-400' },
-      '6': { top: 'border-t-pink-500', badge: 'bg-pink-500/20 border-pink-400/50 text-pink-300', count: 'bg-pink-500/15 text-pink-300 border-pink-400/40', tab: 'bg-pink-500 text-white border-pink-400' },
-      '7': { top: 'border-t-red-500', badge: 'bg-red-500/20 border-red-400/50 text-red-300', count: 'bg-red-500/15 text-red-300 border-red-400/40', tab: 'bg-red-500 text-white border-red-400' }
+      '6': { top: 'border-t-red-500', badge: 'bg-red-500/20 border-red-400/50 text-red-300', count: 'bg-red-500/15 text-red-300 border-red-400/40', tab: 'bg-red-500 text-white border-red-400' }
     };
-
     const SCHOOLS = Object.keys(SCHOOL_STYLES);
 
     const PILLARS = [
@@ -198,7 +196,7 @@
             name: 'Maximal Strength',
             school: 'Modern Science', method: 'Resistance Training',
             schoolType: 'science',
-            description: 'Low-rep heavy compound resistance training to maximize raw neural drive and force output.',
+            description: 'Low-rep heavy compound resistance training to maximize peak neural drive and raw force output.',
             exercises: [
               {
                 name: 'Barbell Back Squat',
@@ -238,7 +236,7 @@
             name: 'Plyometrics & Reactive Power',
             school: 'Modern Science', method: 'Plyometrics',
             schoolType: 'science',
-            description: 'Depth drops, bounds, and explosive jumps to train the stretch-shortening cycle (SSC) and tendon stiffness.',
+            description: 'Depth drops, bounds, and explosive jumps to train the stretch-shortening cycle (SSC) and elastic recoil.',
             exercises: [
               {
                 name: 'Depth Jump',
@@ -258,7 +256,7 @@
             name: 'Ballistic / Speed-Strength',
             school: 'Modern Science', method: 'Speed & Power',
             schoolType: 'science',
-            description: 'Olympic lift variations, kettlebell swings, and medicine ball throws for maximum rate of force development (RFD).',
+            description: 'Explosive throws, swings, and Olympic variations to maximize rate of force development (RFD) without deceleration.',
             exercises: [
               {
                 name: 'Kettlebell Hardstyle Swing',
@@ -278,7 +276,7 @@
             name: 'Strength Endurance',
             school: 'Modern Science', method: 'Strength Endurance',
             schoolType: 'science',
-            description: 'High-rep calisthenics, heavy carries, and sled work to resist muscular fatigue under continuous load.',
+            description: 'Sustained resistance and calisthenics under load to resist local muscular fatigue.',
             exercises: [
               {
                 name: 'Heavy Sled Push',
@@ -295,42 +293,22 @@
             ]
           },
           {
-            name: 'Eccentric Overload',
-            school: 'Modern Science', method: 'Eccentric Training',
-            schoolType: 'science',
-            description: 'Slow or supramaximal lowering phases (e.g., Nordic curls, tempo eccentrics) to build force absorption, tendon resilience, and muscle remodeling.',
+            name: 'Loaded Carries & Odd-Object Training',
+            school: 'Strongman', method: 'Odd-Object Carries',
+            schoolType: 'tactical',
+            description: 'Farmer walks, sandbags, and odd-object carries for dynamic trunk bracing under shifting external mass.',
             exercises: [
               {
-                name: 'Nordic Hamstring Curl',
-                howTo: 'Kneel on a padded surface with ankles anchored securely under a partner or bar. Keep your hips extended in a straight line from knees to head and lower your torso toward the floor as slowly as possible (4–6+ seconds). Catch yourself softly with your hands and push lightly back up.'
+                name: "Heavy Farmer's Walk",
+                howTo: 'Pick up heavy dumbbells, kettlebells, or farmer handles at your sides with a flat back. Pull shoulders down and slightly back, brace your trunk, and walk briskly with short, quick steps for 30–50 meters without letting the weights sway.'
               },
               {
-                name: 'Tempo Eccentric Squat (5s Down)',
-                howTo: 'Load a moderate barbell or goblet squat and take a strict 5-second count to descend smoothly all the way to the bottom while maintaining full trunk tension. Pause 1 second, then drive briskly back up for 4–6 controlled reps.'
+                name: 'Sandbag Bearhug Carry',
+                howTo: 'Wrap both arms tightly around a heavy sandbag against your chest and clasp your hands together. Lean slightly back to keep the bag high on your sternum, take steady deliberate steps, and breathe shallowly behind a tight brace.'
               },
               {
-                name: 'Eccentric-Only Weighted Pull-Up',
-                howTo: 'Use a box to step straight to the top position (chin above bar) holding a heavier weight than your normal pull-up load. Lower yourself smoothly to a full dead hang over 4–6 seconds, step back up, and repeat for 3–5 reps per set.'
-              }
-            ]
-          },
-          {
-            name: 'Bone Mineral Density via Axial Loading',
-            school: 'Modern Science', method: 'Axial Loading / BMD',
-            schoolType: 'science',
-            description: 'Heavy vertical compression and high-impact landings to stimulate hip and lumbar spine bone mineral density—distinct from localized shin or forearm cortical conditioning.',
-            exercises: [
-              {
-                name: 'Heavy Barbell Rack Hold / Walkout',
-                howTo: 'Set safety pins just below standing height and load 100–120% of your 1RM squat. Unrack cleanly with a stacked spine, deep brace, and locked knees, hold completely tall for 10–20 seconds, and walk it carefully back into the hooks.'
-              },
-              {
-                name: 'High-Box Drop Landings (Stick)',
-                howTo: 'Step off a 18–30 inch box (do not jump) and absorb the landing softly across the mid-foot with hips back and knees aligned. Pause still for 2 seconds to drive osteogenic ground-reaction force cleanly through the hips and spine.'
-              },
-              {
-                name: 'Heavy Overhead Trap-Bar / Yoke Carry',
-                howTo: 'Hoist a heavy loaded yoke or trap bar tightly across your upper back or sides and walk tall with short, brisk steps over 20–30 meters, keeping the ribcage stacked straight over your pelvis.'
+                name: 'Suitcase Carry',
+                howTo: 'Hold a single heavy dumbbell or kettlebell in one hand only. Walk slowly for 25–40 meters while keeping your shoulders and hips perfectly level—fighting the urge to lean sideways—then switch hands.'
               }
             ]
           }
@@ -345,7 +323,7 @@
             name: 'Zone 2 Aerobic Base',
             school: 'Modern Science', method: 'Zone 2 / Aerobic Base',
             schoolType: 'science',
-            description: 'Long, steady-state endurance work to expand mitochondrial density, stroke volume, and recovery capacity between hard sessions.',
+            description: 'Long, steady-state aerobic output to build mitochondrial density, oxidative capacity, and recovery base.',
             exercises: [
               {
                 name: 'Steady Nasal-Only Easy Run',
@@ -362,10 +340,10 @@
             ]
           },
           {
-            name: 'VO2 Max / Anaerobic Intervals',
+            name: 'VO₂ Max / Anaerobic Intervals',
             school: 'Modern Science', method: 'VO₂ Max / HIIT',
             schoolType: 'science',
-            description: 'High-intensity interval training (HIIT) to push maximal oxygen uptake and lactate clearance.',
+            description: 'High-intensity intervals to push maximal cardiac output, oxygen uptake, and lactate clearance.',
             exercises: [
               {
                 name: 'Norwegian 4×4 Protocol',
@@ -385,7 +363,7 @@
             name: 'Alactic (ATP-CP) Energy System',
             school: 'Modern Science', method: 'Phosphocreatine / ATP-CP',
             schoolType: 'science',
-            description: 'Short, max-output bursts (under 10 seconds) with full recovery to expand phosphocreatine (PCr) output and repeatability right below the lactate threshold—no heavy acid buildup.',
+            description: 'Peak under-10-second bursts with full recovery to expand phosphocreatine (ATP-CP) output without acid buildup.',
             exercises: [
               {
                 name: '10-Second Max-Effort Bike Burst',
@@ -405,7 +383,7 @@
             name: 'Respiratory Mechanics & Nasal Conditioning',
             school: 'Breathwork', method: 'Mechanics & Nasal',
             schoolType: 'breath',
-            description: 'Diaphragm strength, ribcage expansion, and nasal-only conditioning to lower the energy cost of breathing and delay respiratory fatigue under load.',
+            description: 'Diaphragm/intercostal strength and nasal-only conditioning to improve inspiratory efficiency and delay breathing fatigue.',
             exercises: [
               {
                 name: 'Inspiratory Muscle Training (IMT)',
@@ -425,7 +403,7 @@
             name: 'CO₂ Tolerance & Apnea',
             school: 'Breathwork', method: 'Freediving & Apnea',
             schoolType: 'breath',
-            description: 'Controlled breath-holds and hypoxic tolerance drills (BOLT score work, apnea walks, dry static tables) to calm the air-hunger reflex and stay composed under rising CO₂.',
+            description: 'Controlled breath-holds and hypoxic pacing for chemoreceptor desensitization and blood-gas buffering.',
             exercises: [
               {
                 name: 'BOLT Score Test & Progression',
@@ -440,39 +418,19 @@
                 howTo: 'Never practice in water. Seated safely, perform 4–6 gentle breath-holds of a comfortable fixed duration (e.g., 30–60s) while progressively shortening the recovery breathing window between rounds by 15 seconds each time.'
               }
             ]
-          },
-          {
-            name: 'Hypoxic / Red Blood Cell Adaptation',
-            school: 'Modern Science', method: 'Altitude & Hypoxia',
-            schoolType: 'science',
-            description: 'Altitude or intermittent hypoxic exposure to stimulate EPO signaling, red blood cell production, and oxygen-carrying efficiency—distinct from CO₂ tolerance breath-holds.',
-            exercises: [
-              {
-                name: 'Live High, Train Low (Altitude Camp)',
-                howTo: 'Sleep or spend extended daily hours at real or simulated altitude (2,000–3,000 m) to trigger erythropoiesis while performing hard training sessions closer to sea level so workout intensity stays high.'
-              },
-              {
-                name: 'Intermittent Hypoxic Exposure (IHE)',
-                howTo: 'Under supervised protocol using a calibrated hypoxic generator/mask, alternate 3–5 minutes of breathing reduced-oxygen air with 3–5 minutes of normal room air at rest for 30–45 minutes.'
-              },
-              {
-                name: 'Repeated Sprint Training in Hypoxia (RSH)',
-                howTo: 'Perform short all-out sprints (e.g., 6–10s on an air bike or track) with brief incomplete recovery inside a hypoxic chamber or high-altitude venue to enhance peripheral muscle perfusion and glycolytic efficiency.'
-              }
-            ]
           }
         ]
       },
       {
         id: '3',
-        short: '3. Joints & Mobility',
-        title: '3. Joints, Tendons & Injury Prevention',
+        short: '3. Joints & Resilience',
+        title: '3. Joints, Tendons & Resilience',
         items: [
           {
-            name: 'Isometric & Tendon Training',
-            school: 'Modern Science', method: 'Isometrics & Rehab',
+            name: 'Tendon & Ligament Remodeling',
+            school: 'Modern Science', method: 'Isometrics & Eccentrics',
             schoolType: 'rehab',
-            description: 'Long-duration holds (e.g., Spanish squats, dead hangs, split squat holds) to increase tendon stiffness, load tolerance, and joint pain relief.',
+            description: 'High-load isometric holds and slow heavy eccentric tension to remodel tendons, ligaments, and joint load tolerance.',
             exercises: [
               {
                 name: 'Spanish Squat Isometric Hold',
@@ -489,10 +447,10 @@
             ]
           },
           {
-            name: 'End-Range Mobility (PAILs/RAILs)',
-            school: 'Modern Science', method: 'FRC / Mobility',
+            name: 'End-Range / Loaded Mobility',
+            school: 'Modern Science', method: 'FRC & Loaded ROM',
             schoolType: 'rehab',
-            description: 'Active isometric strength at the absolute limits of joint range of motion to turn passive flexibility into usable mobility.',
+            description: 'Active torque and loaded control at extreme joint angles to turn passive range into usable mobility.',
             exercises: [
               {
                 name: '90/90 Hip PAILs/RAILs',
@@ -512,7 +470,7 @@
             name: 'Micro-Joint Prehab',
             school: 'Modern Science', method: 'Prehab',
             schoolType: 'rehab',
-            description: 'Direct, targeted loading of neglected armor points—wrists, forearms/grip, neck, rotator cuff, tibialis anterior, intrinsic foot muscles (short foot), and knees-over-toes work.',
+            description: 'Isolated loading of neglected armor points and levers—neck, wrists, forearms, rotator cuff, tibialis, and intrinsic foot muscles.',
             exercises: [
               {
                 name: 'Tibialis Raise',
@@ -527,46 +485,6 @@
                 howTo: 'Place your palm against your forehead, back of head, and each side in turn. Press your head gently-to-moderately into your hand while keeping the neck strictly neutral with no movement. Hold 10–15 seconds per direction.'
               }
             ]
-          },
-          {
-            name: 'Loaded Mobility & Dynamic Flexibility',
-            school: 'Modern Science', method: 'Loaded Mobility',
-            schoolType: 'movement',
-            description: 'Full-ROM strength training (e.g., pancake good mornings, Jefferson curls, deep Cossack squats) to unlock range while maintaining stability.',
-            exercises: [
-              {
-                name: 'Jefferson Curl',
-                howTo: 'Stand on a sturdy box holding a very light weight (5–15 lb). Tuck your chin and deliberately articulate your spine downward one vertebra at a time until your hands pass below your toes. Reverse slowly from the lower back up to standing.'
-              },
-              {
-                name: 'Deep Cossack Squat',
-                howTo: 'Take a wide stance and sit your hips deep down over one heel while keeping that foot flat and the opposite leg straight with toes pointing up. Stay upright, hold the bottom for 1–2 seconds, then drive across smoothly to the other side.'
-              },
-              {
-                name: 'ATG Split Squat',
-                howTo: 'Place your front foot slightly elevated if needed and lunge forward so your front knee travels far past your toes and your hamstring fully covers your calf. Keep the back leg straight and torso tall, pause at full depth, then drive smoothly back up.'
-              }
-            ]
-          },
-          {
-            name: 'Spinal Articulation & CARs',
-            school: 'Modern Science', method: 'FRC / Spine',
-            schoolType: 'rehab',
-            description: 'Segmental spine control (Controlled Articular Rotations) and decompression hangs for pure joint-capsule maintenance across every vertebra.',
-            exercises: [
-              {
-                name: 'Segmental Cat-Cow',
-                howTo: 'On hands and knees, freeze everything except the tailbone and slowly ripple the curve forward one vertebra at a time up to the crown of your head. Reverse from the head back down—take 8–10 seconds per smooth wave.'
-              },
-              {
-                name: 'Seated Thoracic Spine CARs',
-                howTo: 'Sit tall with hands crossed over your chest to lock your pelvis down. Round forward through the upper back, rotate gently to one side, side-bend, arc through slight upper extension, and circle cleanly across to the opposite side.'
-              },
-              {
-                name: 'Spinal Decompression Dead Hang',
-                howTo: 'Grip a pull-up bar slightly wider than shoulder width and let your body weight relax downward while keeping toes lightly touching the floor if needed. Take slow belly breaths to expand the ribcage and lengthen the spine for 30–60 seconds.'
-              }
-            ]
           }
         ]
       },
@@ -579,7 +497,7 @@
             name: 'Balance & Proprioception',
             school: 'Modern Science', method: 'Motor Control',
             schoolType: 'movement',
-            description: 'Single-leg work, unstable surfaces, beam/rail walks, and barefoot training to sharpen spatial awareness and stabilizer firing.',
+            description: 'Static and dynamic center-of-mass control on single legs, narrow rails, and barefoot surfaces.',
             exercises: [
               {
                 name: 'Single-Leg Balance (Eyes Closed)',
@@ -599,7 +517,7 @@
             name: 'Agility & Deceleration',
             school: 'Modern Science', method: 'Agility & Deceleration',
             schoolType: 'science',
-            description: 'Multi-planar cutting, braking, and rapid direction changes to protect connective tissue and improve reactive footwork.',
+            description: 'Multi-planar braking, cutting, and rapid direction changes to protect connective tissue and sharpen footwork.',
             exercises: [
               {
                 name: 'Snap-Down to Stick',
@@ -616,10 +534,10 @@
             ]
           },
           {
-            name: 'Locomotion & Crawling (Animal Flow)',
+            name: 'Locomotion & Crawling',
             school: 'Primal Movement', method: 'Groundwork & Flow',
             schoolType: 'movement',
-            description: 'Bear crawls, crab walks, and ground transitions to link cross-body coordination, shoulder stability, and hip mobility.',
+            description: 'Cross-body quadrupedal crawling and ground-transition patterns linking shoulder stability and hip mobility.',
             exercises: [
               {
                 name: 'Beast Crawl (Bear Crawl)',
@@ -639,7 +557,7 @@
             name: 'Rotational & Anti-Rotational Core',
             school: 'Modern Science', method: 'Biomechanics',
             schoolType: 'science',
-            description: 'Pallof presses, heavy landmine rotations, and hanging leg raises to transfer force cleanly between the lower and upper body.',
+            description: 'Kinetic-chain force transfer and anti-rotation bracing across the midline between lower and upper body.',
             exercises: [
               {
                 name: 'Pallof Press',
@@ -659,7 +577,7 @@
             name: 'Hanging, Brachiation & Climbing',
             school: 'Primal Movement', method: 'Brachiation & Grip',
             schoolType: 'movement',
-            description: 'Overhead grip, swinging momentum, and scapular locomotion on bars, rings, or ropes—the vertical counterpart to ground crawling.',
+            description: 'Overhead scapular control, swinging momentum, and grip-dependent vertical locomotion on bars, rings, or ropes.',
             exercises: [
               {
                 name: 'Monkey Bar Traversing',
@@ -679,7 +597,7 @@
             name: 'Coordination & Rhythm',
             school: 'Modern Science', method: 'Motor Learning',
             schoolType: 'science',
-            description: 'Complex footwork, juggling, and timing drills focusing on bilateral independence, rhythm, and cross-body motor learning.',
+            description: 'Inter-muscular timing, bilateral independence, and complex movement sequencing.',
             exercises: [
               {
                 name: '3-Ball Cascade Juggling',
@@ -696,10 +614,10 @@
             ]
           },
           {
-            name: 'Vestibular / Inner-Ear Tolerance',
+            name: 'Vestibular Tolerance',
             school: 'Modern Science', method: 'Vestibular Training',
             schoolType: 'science',
-            description: 'Physical adaptation to spinning, inversion, and rapid head-angle changes so your balance and spatial orientation stay sharp under disorientation.',
+            description: 'Inner-ear adaptation to rotation, inversion, and rapid head-angle changes under disorientation.',
             exercises: [
               {
                 name: 'Spin-and-Stabilize Drill',
@@ -714,79 +632,12 @@
                 howTo: 'Walk straight down a hallway while sharply turning your head left-right or up-down every 2–3 steps, keeping your gait straight and steady without drifting off line.'
               }
             ]
-          }
-        ]
-      },
-      {
-        id: '5',
-        short: '5. Work Capacity',
-        title: '5. Work Capacity & Adaptation',
-        items: [
-          {
-            name: 'Loaded Carries & Odd-Object Training',
-            school: 'Strongman', method: 'Odd-Object Carries',
-            schoolType: 'tactical',
-            description: "Farmer's walks, Zercher carries, and sandbag work to build real-world bracing, grip, and asymmetric stability.",
-            exercises: [
-              {
-                name: "Heavy Farmer's Walk",
-                howTo: 'Pick up heavy dumbbells, kettlebells, or farmer handles at your sides with a flat back. Pull shoulders down and slightly back, brace your trunk, and walk briskly with short, quick steps for 30–50 meters without letting the weights sway.'
-              },
-              {
-                name: 'Sandbag Bearhug Carry',
-                howTo: 'Wrap both arms tightly around a heavy sandbag against your chest and clasp your hands together. Lean slightly back to keep the bag high on your sternum, take steady deliberate steps, and breathe shallowly behind a tight brace.'
-              },
-              {
-                name: 'Suitcase Carry',
-                howTo: 'Hold a single heavy dumbbell or kettlebell in one hand only. Walk slowly for 25–40 meters while keeping your shoulders and hips perfectly level—fighting the urge to lean sideways—then switch hands.'
-              }
-            ]
-          },
-          {
-            name: 'Thermal Conditioning',
-            school: 'Modern Science', method: 'Thermal Physiology',
-            schoolType: 'science',
-            description: 'Sauna/heat acclimation and cold immersion to improve vascular plasticity, heat-shock protein response, and stress tolerance.',
-            exercises: [
-              {
-                name: 'Dry Sauna Protocol',
-                howTo: 'Sit in a dry sauna heated to 80–95°C (175–205°F) for 15–20 minutes, focusing on calm nasal breathing and full hydration before and after. Build duration gradually over several weeks.'
-              },
-              {
-                name: 'Cold Plunge / Immersion',
-                howTo: 'Step into cold water (5–15°C / 40–60°F) up to your neck. Ride out the initial gasp reflex by switching immediately to slow, controlled exhales through your mouth or nose, staying for 2–4 minutes.'
-              },
-              {
-                name: 'Contrast Shower / Bath',
-                howTo: 'Alternate 2–3 minutes of very hot water with 30–60 seconds of cold water for 3–5 rounds, always ending on cold if your goal is alertness and vascular toning.'
-              }
-            ]
-          },
-          {
-            name: 'Sensory-Motor Integration',
-            school: 'Modern Science', method: 'Neuro-Athletics',
-            schoolType: 'movement',
-            description: 'Dual-task physical drills (maintaining balance or footwork while tracking visual targets) to bridge physical readiness with live reaction.',
-            exercises: [
-              {
-                name: 'Single-Leg Ball Toss & Track',
-                howTo: 'Balance barefoot on one leg while catching and throwing a tennis ball against a wall (or with a partner). Shift your gaze smoothly to track the ball from hand to wall to hand without losing foot stability.'
-              },
-              {
-                name: 'Reaction Drop Catch',
-                howTo: 'Have a partner hold two tennis balls out at shoulder height and randomly drop one without warning. Stay in a loose athletic stance and explode to catch it before the second bounce—or add a lateral step cue.'
-              },
-              {
-                name: 'Dual-Task Footwork Drill',
-                howTo: 'Perform simple jump rope or quick ladder footwork while reciting backwards numbers, calling out colored cards held up by a partner, or tracking a moving target with your eyes.'
-              }
-            ]
           },
           {
             name: 'Fall Safety & Ground Agility',
             school: 'Judo', method: 'Ukemi / Breakfalls',
             schoolType: 'combat',
-            description: 'Tumbling, breakfalls, and rolling mechanics to disperse impact safely and adapt spatially to the ground.',
+            description: 'Rolling, tumbling, and breakfall mechanics for safe kinetic energy dissipation into the ground.',
             exercises: [
               {
                 name: 'Backward Breakfall (Ushiro Ukemi)',
@@ -803,37 +654,57 @@
             ]
           },
           {
-            name: 'Unilateral & Asymmetrical Loading',
-            school: 'Strongman', method: 'Offset & Single-Limb',
-            schoolType: 'tactical',
-            description: 'Single-arm, offset, and uneven-load work to build anti-lateral trunk stability, hip control, and real-world strength under imbalance.',
+            name: 'Sensory-Motor Integration',
+            school: 'Modern Science', method: 'Neuro-Athletics',
+            schoolType: 'movement',
+            description: 'Physical execution coupled directly with external visual or auditory reaction cues.',
             exercises: [
               {
-                name: 'Bottoms-Up Kettlebell Carry',
-                howTo: 'Press or clean a light kettlebell upside down so the heavy bell balances above your fist with elbow tucked at 90 degrees. Walk slowly for 20–30 meters keeping the bell dead-vertical and ribs stacked over hips.'
+                name: 'Single-Leg Ball Toss & Track',
+                howTo: 'Balance barefoot on one leg while catching and throwing a tennis ball against a wall (or with a partner). Shift your gaze smoothly to track the ball from hand to wall to hand without losing foot stability.'
               },
               {
-                name: 'Offset Front-Rack March',
-                howTo: 'Hold a heavy kettlebell in the front-rack position on one side only (zero weight on the opposite arm). March slowly in place raising knees to hip height while keeping shoulders completely square and spine vertical.'
+                name: 'Reaction Drop Catch',
+                howTo: 'Have a partner hold two tennis balls out at shoulder height and randomly drop one without warning. Stay in a loose athletic stance and explode to catch it before the second bounce—or add a lateral step cue.'
               },
               {
-                name: 'Single-Arm Overhead Dumbbell Walk',
-                howTo: 'Lock one arm straight overhead holding a moderate dumbbell or kettlebell with bicep next to your ear and shoulder packed down. Walk calmly for 25–40 meters resisting any torso tilt, then switch sides.'
+                name: 'Dual-Task Footwork Drill',
+                howTo: 'Perform simple jump rope or quick ladder footwork while reciting backwards numbers, calling out colored cards held up by a partner, or tracking a moving target with your eyes.'
+              }
+            ]
+          },
+          {
+            name: 'Tonic-Phasic Switching',
+            school: 'Martial Arts', method: 'Tension & Slack',
+            schoolType: 'combat',
+            description: 'Training the rate of muscular relaxation—snapping cleanly from 100% full-body tension to total slack on command.',
+            exercises: [
+              {
+                name: 'Instant Squeeze-to-Melt Drill',
+                howTo: 'Standing tall, inhale sharply and lock every muscle in your body at 100% tension—fists, glutes, quads, abs, lats—for 3–5 seconds. On a sharp exhale cue, instantly drop everything into dead-weight slack with loose arms and soft shoulders.'
+              },
+              {
+                name: 'Progressive Muscle Contrast',
+                howTo: 'Lying on the floor, isolate and maximally tense one group at a time (feet, calves, quads, fists, shoulders, face) for 5 seconds, then completely let go on the exhale for 10 seconds to sharpen awareness of residual hidden tension.'
+              },
+              {
+                name: 'Snap-Strike to Loose Guard',
+                howTo: 'Shadowbox keeping your shoulders, arms, and hands completely heavy and loose like wet ropes. Explode into a crisp fast punch that locks solidly for a split second at full extension, then immediately snap back to complete relaxation.'
               }
             ]
           }
         ]
       },
       {
-        id: '6',
-        short: '6. Autonomic Flexibility',
-        title: '6. Autonomic Flexibility & Nervous System',
+        id: '5',
+        short: '5. Autonomic & Stress',
+        title: '5. Autonomic & Stress Regulation',
         items: [
           {
             name: 'Down-Regulation Drills',
             school: 'Modern Science', method: 'Down-Regulation',
             schoolType: 'breath',
-            description: 'Post-effort physiological sighs, extended-exhale breathing (e.g., 4s in, 8s out), or humming immediately after heavy sets to trigger parasympathetic recovery.',
+            description: 'Vagal and parasympathetic activation via extended exhales, physiological sighs, humming, or panoramic soft-gaze vision.',
             exercises: [
               {
                 name: 'Double-Inhale Physiological Sigh',
@@ -853,7 +724,7 @@
             name: 'HRV Biofeedback & Resonance Breathing',
             school: 'Modern Science', method: 'HRV Biofeedback',
             schoolType: 'breath',
-            description: 'Paced breathing at ~5–6 breaths per minute to train baroreflex sensitivity and raise baseline heart rate variability.',
+            description: 'Paced resonance breathing at ~0.1 Hz (~5–6 breaths/min) to train baroreflex sensitivity and raise baseline HRV.',
             exercises: [
               {
                 name: '5.5-Second Resonance Breathing',
@@ -873,7 +744,7 @@
             name: 'Controlled Stress Inoculation',
             school: 'Modern Science', method: 'Stress Inoculation',
             schoolType: 'tactical',
-            description: 'Cyclic hyperventilation, cold plunges, or sudden stimuli to practice staying calm and physically loose while adrenaline spikes.',
+            description: 'Deliberate adrenaline and sympathetic spikes while practicing calm breathing and physical looseness under pressure.',
             exercises: [
               {
                 name: 'Cyclic Hyperventilation + Hold',
@@ -890,71 +761,31 @@
             ]
           },
           {
-            name: 'Heart Rate Recovery (HRR) Conditioning',
-            school: 'Modern Science', method: 'Heart Rate Recovery',
+            name: 'Thermal Conditioning',
+            school: 'Modern Science', method: 'Thermal Physiology',
             schoolType: 'science',
-            description: 'Training the drop-off speed of heart rate in the first 60 seconds after peaking.',
+            description: 'Heat and cold acclimation to improve vascular plasticity, heat-shock protein response, and autonomic stress tolerance.',
             exercises: [
               {
-                name: 'Peak-and-Drop Intervals',
-                howTo: 'Push hard for 60 seconds on a bike, rower, or run until your heart rate climbs high. Immediately stop, stand or sit tall, close your mouth, and use slow nasal exhales to drive your heart rate down as fast as possible for 60 seconds. Track the BPM drop.'
+                name: 'Dry Sauna Protocol',
+                howTo: 'Sit in a dry sauna heated to 80–95°C (175–205°F) for 15–20 minutes, focusing on calm nasal breathing and full hydration before and after. Build duration gradually over several weeks.'
               },
               {
-                name: 'Supine Feet-Elevated Recovery',
-                howTo: 'Right after a brutal conditioning finisher, lie on your back with calves resting up on a bench or box. Place one hand on your belly and breathe smoothly with extended exhales for 2 minutes to accelerate venous return and heart rate drop.'
+                name: 'Cold Plunge / Immersion',
+                howTo: 'Step into cold water (5–15°C / 40–60°F) up to your neck. Ride out the initial gasp reflex by switching immediately to slow, controlled exhales through your mouth or nose, staying for 2–4 minutes.'
               },
               {
-                name: 'Repeat HRR Threshold Sets',
-                howTo: 'Perform a hard burst until hitting a target HR (e.g., 165–175 bpm). Your next interval does not start until nasal-only recovery brings your HR down to a chosen floor (e.g., 120 bpm)—rewarding faster autonomic recovery.'
-              }
-            ]
-          },
-          {
-            name: 'Tonic-Phasic Switching (Tension to Slack)',
-            school: 'Martial Arts', method: 'Tension & Slack',
-            schoolType: 'combat',
-            description: 'Deliberately snapping from 100% full-body muscular tension to complete physical limpness on command.',
-            exercises: [
-              {
-                name: 'Instant Squeeze-to-Melt Drill',
-                howTo: 'Standing tall, inhale sharply and lock every muscle in your body at 100% tension—fists, glutes, quads, abs, lats—for 3–5 seconds. On a sharp exhale cue, instantly drop everything into dead-weight slack with loose arms and soft shoulders.'
-              },
-              {
-                name: 'Progressive Muscle Contrast',
-                howTo: 'Lying on the floor, isolate and maximally tense one group at a time (feet, calves, quads, fists, shoulders, face) for 5 seconds, then completely let go on the exhale for 10 seconds to sharpen awareness of residual hidden tension.'
-              },
-              {
-                name: 'Snap-Strike to Loose Guard',
-                howTo: 'Shadowbox keeping your shoulders, arms, and hands completely heavy and loose like wet ropes. Explode into a crisp fast punch that locks solidly for a split second at full extension, then immediately snap back to complete relaxation.'
-              }
-            ]
-          },
-          {
-            name: 'Visual & Vestibular Down-Regulation',
-            school: 'Modern Science', method: 'Neuro-Visual',
-            schoolType: 'science',
-            description: 'Panoramic gaze, optic flow, and vestibulo-ocular reflex (VOR) drills—using vision and inner-ear balance directly to shift nervous system arousal.',
-            exercises: [
-              {
-                name: 'Panoramic Gaze (Soft Peripheral Vision)',
-                howTo: 'Fix your eyes softly straight ahead without staring sharply at a single point. Gradually widen your awareness to notice the walls, ceiling, and edges of the room simultaneously for 60–90 seconds while exhaling slowly—instantly easing tunnel-vision stress.'
-              },
-              {
-                name: 'Optic Flow Walk',
-                howTo: 'Go for an easy 10–15 minute outdoor walk without looking down at your phone. Keep your head level and let the environment pass naturally across your peripheral vision, quieting amygdala threat signaling.'
-              },
-              {
-                name: 'VOR Gaze Stabilization Drill',
-                howTo: 'Hold one thumb straight out in front of you at eye level and lock your eyes sharply onto your thumbnail. Smoothly turn your head side-to-side (then up-and-down) while keeping the thumb perfectly crisp and stationary for 30 seconds.'
+                name: 'Contrast Shower / Bath',
+                howTo: 'Alternate 2–3 minutes of very hot water with 30–60 seconds of cold water for 3–5 rounds, always ending on cold if your goal is alertness and vascular toning.'
               }
             ]
           }
         ]
       },
       {
-        id: '7',
-        short: '7. Iron Body',
-        title: '7. Iron Body & Impact Hardening',
+        id: '6',
+        short: '6. Iron Body',
+        title: '6. Iron Body & Impact Hardening',
         items: [
           {
             name: 'Nerve Desensitization',
@@ -1075,172 +906,10 @@
                 howTo: 'Take a low belly breath, gently tuck your chin down, pull your shoulders slightly up to shield the neck, and briefly brace the front and sides of your neck for 2–3 seconds on a sharp short exhale. Immediately relax between reps.'
               }
             ]
-          },
-          {
-            name: 'Iron Head (Cranial & Neck Armor)',
-            school: 'Shaolin', method: 'Iron Head',
-            schoolType: 'shaolin',
-            description: 'Thickening the supporting musculature of the neck, traps, and upper spine while safely conditioning the forehead and crown against load and contact.',
-            exercises: [
-              {
-                name: 'Mat-Supported Wrestler’s Bridge',
-                howTo: 'Lie on your back with knees bent and feet planted, press up through your legs and hands until the crown/forehead rests lightly on a thick mat. Only progress to reducing hand support gradually as neck strength and stability build over months.'
-              },
-              {
-                name: 'Band-Resisted 4-Way Neck Extensions',
-                howTo: 'Loop a light resistance band around your forehead (anchored behind, in front, and to each side in turn). Perform slow, controlled 12–15 rep sets keeping the chin neutral and motion strictly through the neck.'
-              },
-              {
-                name: 'Dense Pad Forehead Tapping',
-                howTo: 'Against a soft-to-medium hanging heavy bag or wall pad, gently tap the upper forehead (never the nose or temples) with a tucked chin and braced neck. Keep force strictly light and controlled—never strike concrete or hard surfaces.'
-              }
-            ]
-          },
-          {
-            name: 'Iron Leg / Broom (Shin & Sweep Power)',
-            school: 'Shaolin', method: 'Iron Broom',
-            schoolType: 'shaolin',
-            description: 'Strengthening the lower legs, shins, ankles, and sweeping mechanics so the legs act like weighted levers for low kicks, checks, and sweeps.',
-            exercises: [
-              {
-                name: 'Low-Line Heavy Bag Sweeps',
-                howTo: 'Stand close to a low-hanging heavy bag and drive sweeping motions with the lower shin and instep across the bottom of the bag. Pivot firmly on the planted foot and keep the ankle locked tight for sets of 20–30 per leg.'
-              },
-              {
-                name: 'Resisted Ankle & Shin Sweep',
-                howTo: 'Anchor a medium band around your ankle and stand tall with a slight knee bend. Sweep the banded leg swiftly across your midline (adduction) and back out (abduction) with total control for 15–20 reps per side.'
-              },
-              {
-                name: 'Single-Leg Calf & Tibialis Superset',
-                howTo: 'Pair slow full-ROM single-leg calf raises (3 seconds down, pause at stretch) directly with wall tibialis raises to armor the entire lower-leg complex around the shin bone and ankle joint.'
-              }
-            ]
-          },
-          {
-            name: 'Iron Fist (Wrist & Knuckle Alignment)',
-            school: 'Shaolin', method: 'Iron Fist',
-            schoolType: 'shaolin',
-            description: 'Structural stacking of the knuckles, metacarpals, and wrist joint so a closed fist transmits full-body force cleanly without bending or fracturing.',
-            exercises: [
-              {
-                name: 'Vertical Fist Heavy Bag Alignment Drills',
-                howTo: 'Wrap hands lightly (or bare-hand with low power) and throw crisp straight punches focusing on landing strictly with the first two knuckles aligned directly behind the radius bone of the forearm. Stop immediately if the wrist feels wobbly.'
-              },
-              {
-                name: 'Wrist Roller (Flexion & Extension)',
-                howTo: 'Hold a wrist roller straight out at shoulder height and smoothly roll a light weight plate all the way up and back down in both directions—palms down and palms up—to lock down wrist rigidity under impact.'
-              },
-              {
-                name: 'Plank-to-Knuckle Iso Hold',
-                howTo: 'Hold a high push-up plank resting on closed, tightly packed fists over a mat or firm floor. Keep thumbs locked outside the index/middle fingers, wrists stacked dead-straight, and knuckles flat on the surface for 30–60 seconds.'
-              }
-            ]
-          },
-          {
-            name: 'Jaw & Bite Structural Conditioning',
-            school: 'Modern Science', method: 'Jaw & TMJ Armor',
-            schoolType: 'science',
-            description: 'Masseter and TMJ stabilization under controlled load so the jaw absorbs incidental contact cleanly and supports full-body bracing.',
-            exercises: [
-              {
-                name: 'Mouthguard Clench-and-Hold Drill',
-                howTo: 'Wearing a properly fitted sports mouthguard, gently bite down to moderate-firm tension for 5–8 seconds while keeping your tongue flat and neck relaxed, then release completely. Stop if any TMJ clicking or ache appears.'
-              },
-              {
-                name: 'Resisted Isometric Jaw Opening / Closing',
-                howTo: 'Place a clean fist lightly beneath your chin. Gently press downward with your jaw against the fist without letting the mouth open for 5–10 seconds, building balanced stabilizer strength around the TMJ.'
-              },
-              {
-                name: 'Tuck-and-Bite Guard Check',
-                howTo: 'During light shadowboxing or pad work with a mouthguard, practice snapping your chin down to your collarbone and lightly setting your molars together on contact—never leaving the mouth hanging open.'
-              }
-            ]
-          },
-          {
-            name: 'Finger & Tendon Tensile Strength',
-            school: 'Modern Science', method: 'Hangboard & Pulleys',
-            schoolType: 'science',
-            description: 'High-load isometric edge hangs and pulley thickening borrowed from climbing to make finger flexors and connective tissue extraordinarily tough.',
-            exercises: [
-              {
-                name: 'Half-Crimp Hangboard Repeaters',
-                howTo: 'On a 20–25 mm edge, hang with knuckles bent at ~90 degrees (open half-crimp—avoid aggressive full crimp early). Hang 7 seconds, rest 3 seconds, for 6 reps (keeping feet lightly on the floor to scale load safely).'
-              },
-              {
-                name: 'Open-Hand Pocket / Slope Hang',
-                howTo: 'Hang from rounded slopers or a wide wooden ledge with fingers relaxed into an open curve rather than crimped. Accumulate 10–15 second hangs with 2–3 minutes full rest between sets.'
-              },
-              {
-                name: 'No-Hang Block Pulls',
-                howTo: 'Attach a portable wooden climbing edge to a loading pin or kettlebell. Stand tall and pull straight up with a clean half-crimp for 5–7 seconds at controlled weight—great for precisely measuring tendon load.'
-              }
-            ]
-          },
-          {
-            name: 'Toe & Arch Rigidity',
-            school: 'Modern Science', method: 'Foot & Arch Armor',
-            schoolType: 'science',
-            description: 'Plantar fascia stiffness and intrinsic foot strength so the foot acts as a rigid lever for sprinting, pivoting, and barefoot stability.',
-            exercises: [
-              {
-                name: 'Barefoot Towel / Toe Yoga',
-                howTo: 'Stand barefoot and alternate lifting only the big toe while keeping the four smaller toes pressed flat, then switch to pressing the big toe down while lifting the four smaller toes. Perform 10–12 clean switches per foot.'
-              },
-              {
-                name: 'Elevated Big-Toe Calf Raise',
-                howTo: 'Place a rolled washcloth or thin wedge under your big toe only and perform slow single-leg calf raises (3s down, 1s pause at the bottom). Targets the windlass mechanism and plantar fascia resilience.'
-              },
-              {
-                name: 'Barefoot Farmer’s Walk on Firm Floor',
-                howTo: 'Pick up moderate dumbbells barefoot and walk slowly with crisp heel-to-toe roll and active arches (no collapsing inward) for 20–30 meters.'
-              }
-            ]
-          },
-          {
-            name: 'Skin & Callus Toughness',
-            school: 'Martial Arts', method: 'Shear Conditioning',
-            schoolType: 'combat',
-            description: 'Progressive shear-force and friction exposure on palms, soles, and shins to toughen skin without tearing or chronic blistering.',
-            exercises: [
-              {
-                name: 'Barefoot Rough-Surface Walking',
-                howTo: 'Spend 5–10 minutes walking barefoot on clean textured terrain (grass, packed dirt, smooth concrete, or river pebbles), gradually increasing duration so soles thicken evenly.'
-              },
-              {
-                name: 'Chalk-Free Heavy Bar & Rope Work',
-                howTo: 'Incorporate short, controlled sets of dead hangs, thick-bar carries, or rope pulls without gloves, stopping before hotspots turn into raw blisters so calluses adapt steadily.'
-              },
-              {
-                name: 'File & Moisturize Maintenance',
-                howTo: 'After conditioning, gently sand down oversized protruding callus ridges with a pumice stone and moisturize regularly—flexible tough skin resists tearing far better than dry cracked calluses.'
-              }
-            ]
-          },
-          {
-            name: 'Internal Pressure / Intra-Abdominal Bracing',
-            school: 'Martial Arts', method: 'Sanchin & Valsalva',
-            schoolType: 'combat',
-            description: '360-degree core pressurization using Valsalva bracing and traditional Sanchin breathing to turn the torso into a rigid hydraulic column under heavy load or impact.',
-            exercises: [
-              {
-                name: 'Sanchin Dynamic Tension Breathing',
-                howTo: 'Stand in a narrow rooted stance with knees slightly bent and pelvis tucked slightly under. Inhale deep into the lower belly through the nose, then forcefully push out a tight, hissed exhale while bracing abs, pelvic floor, and lats evenly.'
-              },
-              {
-                name: '360° Belt-Push Breath Drill',
-                howTo: 'Place both hands firmly against your lower sides/obliques (or wear a loose lifting belt). Take a deep nasal breath expanding sideways and backward into your hands—not just lifting your chest—then lock that outward pressure tight for 5–8 seconds.'
-              },
-              {
-                name: 'Controlled Valsalva Brace Practice',
-                howTo: 'During heavy squats, deadlifts, or carries (avoid if you have uncontrolled blood pressure), take a full 360° breath, briefly close the glottis and brace against your core walls through the sticking point, then release smoothly past the hardest angle.'
-              }
-            ]
           }
         ]
       }
     ];
-
-
     let activeView = 'all';
     let activeSchool = 'all';
     let searchQuery = '';
@@ -1263,7 +932,7 @@
         <path d="M9.5 7.5C6.8 7.8 4 11.1 4 15.2c0 2.2 1.2 3.8 2.9 3.8 1.9 0 3.1-1.5 3.1-3.8V10.5" />
         <path d="M14.5 7.5c2.7.3 5.5 3.6 5.5 7.7 0 2.2-1.2 3.8-2.9 3.8-1.9 0-3.1-1.5-3.1-3.8V10.5" />
       </svg>`,
-      // 3. Joints & Mobility — bone hinge with motion arc
+      // 3. Joints & Resilience — bone hinge with motion arc
       '3': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="2.6" />
         <path d="M12 9.4V4.5" />
@@ -1282,24 +951,18 @@
         <path d="M18.5 9.5L21 12l-2.5 2.5" />
         <circle cx="12" cy="12" r="2.2" fill="currentColor" />
       </svg>`,
-      // 5. Work Capacity — kettlebell
+      // 5. Autonomic & Stress Regulation — heartbeat / neural pulse
       '5': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M8.5 8.5a3.5 3.5 0 1 1 7 0" />
-        <path d="M7.2 9.5h9.6l1.7 5.1a5.8 5.8 0 0 1-5.5 6.4h-2a5.8 5.8 0 0 1-5.5-6.4l1.7-5.1Z" />
-      </svg>`,
-      // 6. Autonomic Flexibility — heartbeat / neural pulse
-      '6': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 12h3.5l2.2-5 3.6 10 2.5-7 1.7 2H21" />
         <circle cx="12" cy="12" r="9.5" stroke-opacity="0.3" stroke-width="1.4" />
       </svg>`,
-      // 7. Iron Body — armored shield
-      '7': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      // 6. Iron Body — armored shield
+      '6': `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3l7 3v5.5c0 4.5-3 8.1-7 9.5-4-1.4-7-5-7-9.5V6l7-3Z" />
         <path d="M12 3v18" stroke-opacity="0.4" />
         <path d="M8 10.5h8" stroke-opacity="0.4" />
       </svg>`
     };
-
     const SUB_ICONS = {
       // 1. Force & Power
       'Maximal Strength': `<path d="M4 10v4M7 7v10M17 7v10M20 10v4M7 12h10"/>`,
@@ -1307,65 +970,46 @@
       'Plyometrics & Reactive Power': `<path d="M5 19h14"/><path d="M8 15l4-9 4 9"/><path d="M12 6V3"/><path d="M6 11l-2 2M18 11l2 2"/>`,
       'Ballistic / Speed-Strength': `<path d="M13 2L5 14h6l-1 8 9-12h-6l0-8z"/>`,
       'Strength Endurance': `<path d="M4 12h3l2-4 3 8 2-4h6"/><path d="M12 20a8 8 0 1 1 5.66-2.34" stroke-opacity="0.35"/>`,
-      'Eccentric Overload': `<path d="M12 4v13"/><path d="M7.5 12.5L12 17l4.5-4.5"/><path d="M5 20h14"/><path d="M7 7h10" stroke-opacity="0.4"/>`,
-      'Bone Mineral Density via Axial Loading': `<path d="M12 3v5M9.5 5.5L12 8l2.5-2.5"/><path d="M9 11h6v2H9zM8.5 15h7v2h-7zM9 19h6v2H9z"/>`,
+      'Loaded Carries & Odd-Object Training': `<path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M9 13h6"/>`,
 
       // 2. Energy & Breath
       'Zone 2 Aerobic Base': `<path d="M3 15c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M3 10c2-3 4-3 6 0s4 3 6 0 4-3 6 0" stroke-opacity="0.45"/>`,
-      'VO2 Max / Anaerobic Intervals': `<path d="M4 19h16"/><path d="M5 16l3-6 3 4 4-9 4 11"/><circle cx="15" cy="5" r="1.4" fill="currentColor" stroke="none"/>`,
+      'VO₂ Max / Anaerobic Intervals': `<path d="M4 19h16"/><path d="M5 16l3-6 3 4 4-9 4 11"/><circle cx="15" cy="5" r="1.4" fill="currentColor" stroke="none"/>`,
       'Alactic (ATP-CP) Energy System': `<path d="M4 18V9M9 18V5M14 18v-5M19 18v-3"/><path d="M3 18h18" stroke-opacity="0.45"/><path d="M9 5l1.5-2M9 5L7.5 3"/>`,
       'Respiratory Mechanics & Nasal Conditioning': `<path d="M12 4v6"/><path d="M9.5 7.5C7 8 4.5 11 4.5 14.8c0 2 1 3.2 2.4 3.2 1.6 0 2.6-1.2 2.6-3.2V10"/><path d="M14.5 7.5c2.5.5 5 3.5 5 7.3 0 2-1 3.2-2.4 3.2-1.6 0-2.6-1.2-2.6-3.2V10"/>`,
       'CO₂ Tolerance & Apnea': `<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2"/><path d="M9 3.2h6"/>`,
-      'Hypoxic / Red Blood Cell Adaptation': `<path d="M3 19l6-11 4 6 3-4 5 9H3z"/><circle cx="17.5" cy="6" r="2.2" stroke-opacity="0.65"/>`,
 
-      // 3. Joints & Mobility
-      'Isometric & Tendon Training': `<path d="M5 12h14"/><rect x="9" y="8" width="6" height="8" rx="1.5"/><path d="M3 9v6M21 9v6"/>`,
-      'End-Range Mobility (PAILs/RAILs)': `<path d="M12 19V5"/><path d="M12 12l6.5-4.5"/><path d="M5.5 16.5A8 8 0 0 1 17 5.5"/><path d="M17.5 5l-.5 2-2-.3"/>`,
+      // 3. Joints, Tendons & Resilience
+      'Tendon & Ligament Remodeling': `<path d="M5 12h14"/><rect x="9" y="8" width="6" height="8" rx="1.5"/><path d="M3 9v6M21 9v6"/>`,
+      'End-Range / Loaded Mobility': `<path d="M12 19V5"/><path d="M12 12l6.5-4.5"/><path d="M5.5 16.5A8 8 0 0 1 17 5.5"/><path d="M17.5 5l-.5 2-2-.3"/>`,
       'Micro-Joint Prehab': `<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5" stroke-opacity="0.4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>`,
-      'Loaded Mobility & Dynamic Flexibility': `<path d="M5 18c2-6 4.5-9 7-9s5 3 7 9"/><circle cx="12" cy="6" r="2.3"/><path d="M4 18h16" stroke-opacity="0.4"/>`,
-      'Spinal Articulation & CARs': `<path d="M12 3c-2 2-2 4 0 6s2 4 0 6-2 4 0 6"/><circle cx="12" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="18" r="1.3" fill="currentColor" stroke="none"/>`,
 
       // 4. Movement & Control
       'Balance & Proprioception': `<path d="M12 4v15M8 19h8"/><path d="M5 9h14"/><circle cx="5" cy="12.5" r="2"/><circle cx="19" cy="12.5" r="2"/><circle cx="12" cy="4" r="1.5" fill="currentColor" stroke="none"/>`,
       'Agility & Deceleration': `<path d="M4 18l5-10 5 6 5-9"/><path d="M16 5h3v3"/>`,
-      'Locomotion & Crawling (Animal Flow)': `<circle cx="7" cy="9" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="6.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="17" cy="9" r="1.8" fill="currentColor" stroke="none"/><path d="M7.5 15.5c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5c0 2-1.8 3-4.5 3s-4.5-1-4.5-3z"/>`,
+      'Locomotion & Crawling': `<circle cx="7" cy="9" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="6.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="17" cy="9" r="1.8" fill="currentColor" stroke="none"/><path d="M7.5 15.5c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5c0 2-1.8 3-4.5 3s-4.5-1-4.5-3z"/>`,
       'Rotational & Anti-Rotational Core': `<path d="M12 4a8 8 0 0 1 7.6 5.5"/><path d="M19.6 5.5v4h-4"/><path d="M12 20a8 8 0 0 1-7.6-5.5"/><path d="M4.4 18.5v-4h4"/><circle cx="12" cy="12" r="2"/>`,
       'Hanging, Brachiation & Climbing': `<path d="M3 5h18"/><path d="M8 5v4a2.5 2.5 0 0 0 5 0V5"/><path d="M12 11.5v5M9.5 20l2.5-3.5 2.5 3.5"/>`,
       'Coordination & Rhythm': `<circle cx="6.5" cy="14" r="2.2"/><circle cx="17.5" cy="14" r="2.2"/><circle cx="12" cy="6.5" r="2.2"/><path d="M7.5 12c.8-2.2 2.2-3.5 3.5-4M16.5 12c-.8-2.2-2.2-3.5-3.5-4" stroke-opacity="0.45"/>`,
-      'Vestibular / Inner-Ear Tolerance': `<path d="M12 12m-2 0a2 2 0 1 0 4 0a4 4 0 1 0-8 0a6 6 0 1 0 12 0a8 8 0 1 0-16 0"/>`,
-
-      // 5. Work Capacity
-      'Loaded Carries & Odd-Object Training': `<path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M9 13h6"/>`,
-      'Thermal Conditioning': `<path d="M12 3s-5 5.2-5 9.5a5 5 0 0 0 10 0C17 8.2 12 3 12 3z"/><path d="M12 10.5c-1.2 1.4-2 2.8-2 4a2 2 0 0 0 4 0c0-1.2-.8-2.6-2-4z" stroke-opacity="0.5"/>`,
-      'Sensory-Motor Integration': `<path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/>`,
+      'Vestibular Tolerance': `<path d="M12 12m-2 0a2 2 0 1 0 4 0a4 4 0 1 0-8 0a6 6 0 1 0 12 0a8 8 0 1 0-16 0"/>`,
       'Fall Safety & Ground Agility': `<path d="M4 19h16"/><path d="M12 5a6 6 0 1 1-5.2 9"/><path d="M5.5 11.5l1.3 2.5 2.5-1.3"/>`,
-      'Unilateral & Asymmetrical Loading': `<path d="M5 17h14"/><path d="M12 17V7"/><path d="M6 10l12-3"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="16" y="7" width="4" height="3" rx="1"/>`,
+      'Sensory-Motor Integration': `<path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.5"/>`,
+      'Tonic-Phasic Switching': `<path d="M4 12h4l2-6 2 12 2-6h6"/>`,
 
-      // 6. Autonomic Flexibility
+      // 5. Autonomic & Stress Regulation
       'Down-Regulation Drills': `<path d="M3 10c3-4 6 4 9 0s6 4 9 0"/><path d="M12 13v7M9 17l3 3 3-3"/>`,
       'HRV Biofeedback & Resonance Breathing': `<path d="M3 12h3.5l2-5 3.5 10 2.5-7 2 2H21"/><circle cx="12" cy="12" r="9.5" stroke-opacity="0.3"/>`,
       'Controlled Stress Inoculation': `<path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M5 19h14" stroke-opacity="0.45"/>`,
-      'Heart Rate Recovery (HRR) Conditioning': `<path d="M12 20s-7-4.5-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5c0 5-7 9.5-7 9.5z"/><path d="M8.5 12h2l1.2-2.5 1.6 4.5 1-2h1.2"/>`,
-      'Tonic-Phasic Switching (Tension to Slack)': `<path d="M4 12h4l2-6 2 12 2-6h6"/>`,
-      'Visual & Vestibular Down-Regulation': `<circle cx="12" cy="12" r="2.2"/><path d="M4 9V6h3M20 9V6h-3M4 15v3h3M20 15v3h-3"/><path d="M2 12h3M19 12h3" stroke-opacity="0.45"/>`,
+      'Thermal Conditioning': `<path d="M12 3s-5 5.2-5 9.5a5 5 0 0 0 10 0C17 8.2 12 3 12 3z"/><path d="M12 10.5c-1.2 1.4-2 2.8-2 4a2 2 0 0 0 4 0c0-1.2-.8-2.6-2-4z" stroke-opacity="0.5"/>`,
 
-      // 7. Iron Body
+      // 6. Iron Body
       'Nerve Desensitization': `<path d="M4 12c2-3 4 3 6 0s4 3 6 0 4 3 4 0"/><path d="M4 6l16 12" stroke-opacity="0.45"/>`,
       'Muscular Impact Bracing': `<path d="M12 3l7 3v5.5c0 4.5-3 8.1-7 9.5-4-1.4-7-5-7-9.5V6l7-3z"/><path d="M8.5 12h7M12 8.5v7" stroke-opacity="0.6"/>`,
       'Grip & Hand Hardening': `<path d="M7 11V7a1.5 1.5 0 0 1 3 0v3M10 10V5.5a1.5 1.5 0 0 1 3 0V10M13 10V6.5a1.5 1.5 0 0 1 3 0V11M16 11V8.5a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-2a5 5 0 0 1-5-5v-3.5"/>`,
       'Spear Hand Training': `<path d="M12 3l4.5 7H13.5v10h-3V10H7.5L12 3z"/>`,
       'Iron Bridge (Forearm Conditioning)': `<path d="M3 16h18"/><path d="M4 16c1.5-5 4.5-8 8-8s6.5 3 8 8"/><path d="M8 16v-4.5M12 16V8M16 16v-4.5" stroke-opacity="0.55"/>`,
-      'Iron Throat (Neck & Airway Bracing)': `<path d="M9 4v7c0 2-1.5 3.5-3 4.5v3.5h12v-3.5c-1.5-1-3-2.5-3-4.5V4"/><path d="M8.5 9.5h7M9 13h6" stroke-opacity="0.55"/>`,
-      'Iron Head (Cranial & Neck Armor)': `<path d="M6 12a6 6 0 0 1 12 0v3l-2 4H8l-2-4v-3z"/><path d="M12 6v6M8 12h8" stroke-opacity="0.55"/>`,
-      'Iron Leg / Broom (Shin & Sweep Power)': `<path d="M11 4l-1.5 9 4.5 5 3-1"/><path d="M5 19c3-1.5 7-1.5 11 0"/><path d="M5 19l2-2M5 19l2 2"/>`,
-      'Iron Fist (Wrist & Knuckle Alignment)': `<rect x="6" y="7" width="12" height="9" rx="2.5"/><path d="M9 7v4M12 7v4M15 7v4"/><path d="M8 16v3h8v-3"/>`,
-      'Jaw & Bite Structural Conditioning': `<path d="M5 10l2-3h10l2 3v3c0 3.5-3 6-7 6s-7-2.5-7-6v-3z"/><path d="M7.5 12h9M10 10.5v3M14 10.5v3" stroke-opacity="0.6"/>`,
-      'Finger & Tendon Tensile Strength': `<path d="M6 6h12v3H6z"/><path d="M9 9v7a1.5 1.5 0 0 0 3 0V9M12 9v8a1.5 1.5 0 0 0 3 0V9"/><path d="M12 19v2"/>`,
-      'Toe & Arch Rigidity': `<path d="M4 16c2.5-3.5 6.5-5 11-4.5 2.5.3 4.5 1.8 4.5 3.5S17.5 18 14 18H6c-1.5 0-2.5-.8-2-2z"/><path d="M7 18c2-2 4.5-2.5 7-1.5" stroke-opacity="0.55"/>`,
-      'Skin & Callus Toughness': `<path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/>`,
-      'Internal Pressure / Intra-Abdominal Bracing': `<circle cx="12" cy="12" r="7.5"/><path d="M12 7.5v9M7.5 12h9"/><path d="M12 4.5V2.5M12 21.5v-2M4.5 12H2.5M21.5 12h-2" stroke-opacity="0.5"/>`
+      'Iron Throat (Neck & Airway Bracing)': `<path d="M9 4v7c0 2-1.5 3.5-3 4.5v3.5h12v-3.5c-1.5-1-3-2.5-3-4.5V4"/><path d="M8.5 9.5h7M9 13h6" stroke-opacity="0.55"/>`
     };
-
 
     function subIconBadge(name, school) {
       const path = SUB_ICONS[name] || `<circle cx="12" cy="12" r="5"/>`;
