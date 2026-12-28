@@ -165,16 +165,28 @@
   </main>
 
   <script>
-    const SCHOOLS = [
-      'Modern Science',
-      'Shaolin',
-      'Shaolin / Muay Thai',
-      'Judo',
-      'Martial Arts',
-      'Strongman',
-      'Primal Movement',
-      'Breathwork'
-    ];
+    const SCHOOL_STYLES = {
+      'Modern Science': 'bg-sky-500/20 text-sky-300 border-sky-400/50',
+      'Shaolin': 'bg-amber-500/20 text-amber-300 border-amber-400/50',
+      'Shaolin / Muay Thai': 'bg-amber-500/20 text-amber-300 border-amber-400/50',
+      'Judo': 'bg-rose-500/20 text-rose-300 border-rose-400/50',
+      'Martial Arts': 'bg-rose-500/20 text-rose-300 border-rose-400/50',
+      'Strongman': 'bg-orange-500/20 text-orange-300 border-orange-400/50',
+      'Primal Movement': 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50',
+      'Breathwork': 'bg-violet-500/20 text-violet-300 border-violet-400/50'
+    };
+
+    const PILLAR_COLORS = {
+      '1': { top: 'border-t-blue-500', badge: 'bg-blue-500/20 border-blue-400/50 text-blue-300', count: 'bg-blue-500/15 text-blue-300 border-blue-400/40', tab: 'bg-blue-500 text-white border-blue-400' },
+      '2': { top: 'border-t-cyan-400', badge: 'bg-cyan-500/20 border-cyan-400/50 text-cyan-300', count: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/40', tab: 'bg-cyan-500 text-[#09090b] border-cyan-400' },
+      '3': { top: 'border-t-emerald-400', badge: 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300', count: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/40', tab: 'bg-emerald-500 text-[#09090b] border-emerald-400' },
+      '4': { top: 'border-t-violet-500', badge: 'bg-violet-500/20 border-violet-400/50 text-violet-300', count: 'bg-violet-500/15 text-violet-300 border-violet-400/40', tab: 'bg-violet-500 text-white border-violet-400' },
+      '5': { top: 'border-t-amber-400', badge: 'bg-amber-500/20 border-amber-400/50 text-amber-300', count: 'bg-amber-500/15 text-amber-300 border-amber-400/40', tab: 'bg-amber-500 text-[#09090b] border-amber-400' },
+      '6': { top: 'border-t-pink-500', badge: 'bg-pink-500/20 border-pink-400/50 text-pink-300', count: 'bg-pink-500/15 text-pink-300 border-pink-400/40', tab: 'bg-pink-500 text-white border-pink-400' },
+      '7': { top: 'border-t-red-500', badge: 'bg-red-500/20 border-red-400/50 text-red-300', count: 'bg-red-500/15 text-red-300 border-red-400/40', tab: 'bg-red-500 text-white border-red-400' }
+    };
+
+    const SCHOOLS = Object.keys(SCHOOL_STYLES);
 
     const PILLARS = [
       {
@@ -1355,14 +1367,16 @@
     };
 
 
-    function subIconBadge(name) {
+    function subIconBadge(name, school) {
       const path = SUB_ICONS[name] || `<circle cx="12" cy="12" r="5"/>`;
-      return `<span class="w-5 h-5 text-[#71717a] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg></span>`;
+      const cls = SCHOOL_STYLES[school] || SCHOOL_STYLES['Modern Science'];
+      return `<span class="w-7 h-7 rounded-md border ${cls} flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg></span>`;
     }
 
     function pillarBadge(id) {
       const icon = PILLAR_ICONS[id] || '';
-      return `<span class="w-7 h-7 rounded-md bg-[#18181b] border border-[#27272a] text-[#f4f4f5] flex items-center justify-center shrink-0">${icon}</span>`;
+      const pc = PILLAR_COLORS[id] || PILLAR_COLORS['1'];
+      return `<span class="w-8 h-8 rounded-lg border ${pc.badge} flex items-center justify-center shrink-0">${icon}</span>`;
     }
 
     function chevronSvg(extraClass = '') {
@@ -1467,14 +1481,18 @@
 
       tabsEl.innerHTML = tabs.map(tab => {
         const active = activeView === tab.id;
+        const pc = PILLAR_COLORS[tab.id];
+        const activeCls = tab.id === 'all'
+          ? 'bg-[#f4f4f5] text-[#09090b] border-[#f4f4f5] font-semibold'
+          : `${pc.tab} font-semibold`;
         return `
           <button
             type="button"
             data-id="${tab.id}"
-            class="px-2.5 py-1 rounded-md text-[12.5px] whitespace-nowrap transition-colors border cursor-pointer ${
+            class="px-3 py-1 rounded-md text-[12.5px] whitespace-nowrap transition-colors border cursor-pointer ${
               active
-                ? 'bg-[#f4f4f5] text-[#09090b] border-[#f4f4f5] font-medium'
-                : 'bg-transparent text-[#a1a1aa] border-transparent hover:text-[#f4f4f5] hover:bg-[#18181b] font-medium'
+                ? activeCls
+                : 'bg-[#141418] text-[#d4d4d8] border-[#3f3f46] hover:text-[#f4f4f5] hover:border-[#71717a] font-medium'
             }"
           >
             ${tab.short}
@@ -1499,22 +1517,22 @@
 
     function renderExerciseList(pillarId, itemIdx, exercises, compact = false) {
       return `
-        <div class="border-t border-[#1f1f22]">
+        <div class="space-y-2">
           ${exercises.map((ex, exIdx) => {
             const exKey = `${pillarId}-${itemIdx}-${exIdx}`;
             const exOpen = openExercises.has(exKey);
             return `
-              <div class="border-b border-[#1f1f22] last:border-b-0">
+              <div class="rounded-lg border border-[#4a4a55] bg-[#1e1e26] hover:border-[#71717a] transition-colors overflow-hidden">
                 <button
                   type="button"
                   data-ex-toggle="${exKey}"
                   aria-expanded="${exOpen}"
-                  class="w-full flex items-center justify-between gap-3 ${compact ? 'py-2.5 px-1' : 'py-3 px-2'} text-left text-[13px] font-medium text-[#e4e4e7] hover:text-[#f4f4f5] hover:bg-[#18181b]/70 transition-colors cursor-pointer focus:outline-none focus-visible:bg-[#18181b]"
+                  class="w-full flex items-center justify-between gap-3 ${compact ? 'py-2.5 px-3' : 'py-3 px-4'} text-left text-[13px] font-medium text-[#f4f4f5] hover:bg-[#262630] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
                 >
                   <span>${ex.name}</span>
                   ${chevronSvg('w-3.5 h-3.5')}
                 </button>
-                <div class="${exOpen ? 'block' : 'hidden'} ${compact ? 'px-1 pb-3' : 'px-2 pb-3.5'} text-[13px] leading-relaxed text-[#a1a1aa]">
+                <div class="${exOpen ? 'block' : 'hidden'} ${compact ? 'px-3 pb-3 pt-2' : 'px-4 pb-3.5 pt-2.5'} border-t border-[#3f3f46] bg-[#15151b] text-[13px] leading-relaxed text-[#d4d4d8]">
                   ${ex.howTo}
                 </div>
               </div>
@@ -1547,9 +1565,11 @@
 
       if (layoutMode === 'wide' && activeView === 'all') {
         area.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start';
-        area.innerHTML = visiblePillars.map(pillar => `
-          <section class="rounded-xl border border-[#27272a] bg-[#111113] overflow-hidden flex flex-col">
-            <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-[#27272a]">
+        area.innerHTML = visiblePillars.map(pillar => {
+          const pc = PILLAR_COLORS[pillar.id] || PILLAR_COLORS['1'];
+          return `
+          <section class="rounded-xl border border-[#3f3f46] border-t-2 ${pc.top} bg-[#111115] overflow-hidden flex flex-col">
+            <div class="flex items-start justify-between gap-3 px-5 py-4 bg-[#16161c] border-b border-[#3f3f46]">
               <button
                 type="button"
                 data-focus-pillar="${pillar.id}"
@@ -1557,51 +1577,54 @@
                 title="Focus ${pillar.title}"
               >
                 <span class="mt-0.5">${pillarBadge(pillar.id)}</span>
-                <h2 class="text-[15px] font-semibold text-[#f4f4f5] tracking-[-0.02em] leading-snug group-hover:underline underline-offset-4 decoration-[#52525b]">
+                <h2 class="text-[15px] font-semibold text-[#f4f4f5] tracking-[-0.02em] leading-snug group-hover:underline underline-offset-4 decoration-[#71717a]">
                   ${pillar.title}
                 </h2>
               </button>
-              <span class="text-[12px] font-medium text-[#71717a] tabular-nums shrink-0 mt-1">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${pc.count} tabular-nums shrink-0 mt-1">
                 ${pillar.items.length}
               </span>
             </div>
 
-            <div class="max-h-[480px] overflow-y-auto subtle-scroll">
+            <div class="p-3.5 space-y-2.5 max-h-[480px] overflow-y-auto subtle-scroll">
               ${pillar.items.map((item, itemIdx) => {
                 const modKey = `${pillar.id}-${itemIdx}`;
                 const modOpen = openModalities.has(modKey);
+                const schoolCls = SCHOOL_STYLES[item.school] || SCHOOL_STYLES['Modern Science'];
                 return `
-                  <article class="border-b border-[#1f1f22] last:border-b-0">
+                  <article class="rounded-lg border border-[#3f3f46] bg-[#18181f] hover:border-[#71717a] transition-colors overflow-hidden">
                     <button
                       type="button"
                       data-mod-toggle="${modKey}"
                       aria-expanded="${modOpen}"
-                      class="w-full px-5 py-3.5 text-left hover:bg-[#18181b] transition-colors cursor-pointer flex items-center justify-between gap-3 focus:outline-none focus-visible:bg-[#18181b]"
+                      class="w-full px-3.5 py-3 text-left hover:bg-[#202029] transition-colors cursor-pointer flex items-center justify-between gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
                     >
-                      <div class="flex items-center gap-3 min-w-0 flex-1">
-                        ${subIconBadge(item.name)}
-                        <h3 class="text-[13.5px] font-medium text-[#f4f4f5] leading-snug tracking-[-0.01em]">
+                      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        ${subIconBadge(item.name, item.school)}
+                        <h3 class="text-[13.5px] font-semibold text-[#f4f4f5] leading-snug tracking-[-0.01em]">
                           ${item.name}
                         </h3>
                       </div>
                       <div class="flex items-center gap-2 shrink-0">
-                        <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#18181b] border border-[#27272a] text-[#a1a1aa] whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-full text-[10.5px] font-medium border ${schoolCls} whitespace-nowrap">
                           ${item.school}
                         </span>
                         ${chevronSvg('w-3.5 h-3.5')}
                       </div>
                     </button>
 
-                    <div class="${modOpen ? 'block' : 'hidden'} px-5 pb-4 pt-1 bg-[#141417]">
+                    <div class="${modOpen ? 'block' : 'hidden'} px-3.5 pb-3.5 pt-3 border-t border-[#3f3f46] bg-[#131318]">
                       ${item.method ? `
-                        <div class="mb-2 text-[11.5px] font-medium text-[#71717a]">
-                          ${item.method}
+                        <div class="mb-2.5">
+                          <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#27272f] border border-[#3f3f46] text-[#d4d4d8]">
+                            ${item.method}
+                          </span>
                         </div>
                       ` : ''}
-                      <p class="text-[13px] text-[#a1a1aa] leading-relaxed mb-4">
+                      <p class="text-[13px] text-[#d4d4d8] leading-relaxed mb-3.5">
                         ${item.description}
                       </p>
-                      <div class="text-[11px] font-medium uppercase tracking-[0.08em] text-[#71717a] mb-1.5">
+                      <div class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#a1a1aa] mb-2">
                         Exercises
                       </div>
                       ${renderExerciseList(pillar.id, itemIdx, item.exercises, true)}
@@ -1611,7 +1634,8 @@
               }).join('')}
             </div>
           </section>
-        `).join('');
+        `;
+        }).join('');
 
         area.querySelectorAll('[data-focus-pillar]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1651,14 +1675,15 @@
       area.className = 'space-y-6';
       area.innerHTML = visiblePillars.map(pillar => {
         const isOpen = activeView !== 'all' || openPillars.has(pillar.id);
+        const pc = PILLAR_COLORS[pillar.id] || PILLAR_COLORS['1'];
 
         return `
-          <section class="rounded-xl border border-[#27272a] bg-[#111113] overflow-hidden">
+          <section class="rounded-xl border border-[#3f3f46] border-t-2 ${pc.top} bg-[#111115] overflow-hidden">
             <button
               type="button"
               data-pillar-toggle="${pillar.id}"
               aria-expanded="${isOpen}"
-              class="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 text-left hover:bg-[#18181b] transition-colors cursor-pointer focus:outline-none focus-visible:bg-[#18181b]"
+              class="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 text-left bg-[#16161c] hover:bg-[#1e1e26] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
             >
               <div class="flex items-center gap-3 min-w-0">
                 ${pillarBadge(pillar.id)}
@@ -1667,44 +1692,49 @@
                 </h2>
               </div>
               <div class="flex items-center gap-3 shrink-0">
-                <span class="text-[12px] font-medium text-[#71717a] tabular-nums">${pillar.items.length} modalities</span>
+                <span class="text-[11.5px] font-semibold px-2.5 py-0.5 rounded-full border ${pc.count} tabular-nums">${pillar.items.length} modalities</span>
                 ${chevronSvg()}
               </div>
             </button>
 
-            <div class="${isOpen ? 'block' : 'hidden'} border-t border-[#27272a]">
-              ${pillar.items.map((item, itemIdx) => `
-                <article class="px-5 sm:px-6 py-5 sm:py-6 border-b border-[#1f1f22] last:border-b-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-6 items-start">
-                  <div class="flex flex-col gap-2.5 max-w-xl">
-                    <div class="flex items-center justify-between gap-3">
+            <div class="${isOpen ? 'block' : 'hidden'} border-t border-[#3f3f46] p-4 sm:p-5 space-y-4">
+              ${pillar.items.map((item, itemIdx) => {
+                const schoolCls = SCHOOL_STYLES[item.school] || SCHOOL_STYLES['Modern Science'];
+                return `
+                <article class="p-5 rounded-xl border border-[#3f3f46] bg-[#18181f] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-6 items-start">
+                  <div class="flex flex-col gap-3 max-w-xl">
+                    <div class="flex items-center justify-between gap-3 flex-wrap">
                       <div class="flex items-center gap-3 min-w-0">
-                        ${subIconBadge(item.name)}
+                        ${subIconBadge(item.name, item.school)}
                         <h3 class="text-[15px] font-semibold text-[#f4f4f5] tracking-[-0.015em] leading-snug">
                           ${item.name}
                         </h3>
                       </div>
-                      <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#18181b] border border-[#27272a] text-[#a1a1aa] whitespace-nowrap shrink-0">
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${schoolCls} whitespace-nowrap shrink-0">
                         ${item.school}
                       </span>
                     </div>
                     ${item.method ? `
-                      <div class="text-[12px] font-medium text-[#71717a] pl-8">
-                        ${item.method}
+                      <div>
+                        <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11.5px] font-medium bg-[#27272f] border border-[#3f3f46] text-[#d4d4d8]">
+                          ${item.method}
+                        </span>
                       </div>
                     ` : ''}
-                    <p class="text-[13.5px] text-[#a1a1aa] leading-relaxed pl-8">
+                    <p class="text-[13.5px] text-[#d4d4d8] leading-relaxed">
                       ${item.description}
                     </p>
                   </div>
 
                   <div>
-                    <div class="text-[11px] font-medium uppercase tracking-[0.08em] text-[#71717a] mb-2 px-2">
+                    <div class="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#a1a1aa] mb-2">
                       Exercises
                     </div>
                     ${renderExerciseList(pillar.id, itemIdx, item.exercises, false)}
                   </div>
                 </article>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </section>
         `;
