@@ -7,32 +7,26 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="The Body Pamphlet" />
-  <meta name="theme-color" content="#111111" />
+  <meta name="theme-color" content="#09090b" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           }
         }
       }
     };
   </script>
   <style>
-    body {
-      background-color: #111111;
-      background-image: radial-gradient(ellipse 85% 42% at 50% -12%, rgba(255, 255, 255, 0.07), transparent 65%);
-      background-repeat: no-repeat;
-      color: #e4e4e7;
-    }
-    h1, h2, h3, .font-display {
-      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    html, body {
+      background-color: #09090b;
+      color: #a1a1aa;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -42,14 +36,14 @@
       scrollbar-width: none;
     }
     .chevron {
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
     [aria-expanded="true"] .chevron {
       transform: rotate(180deg);
     }
     .subtle-scroll {
       scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+      scrollbar-color: #27272a transparent;
       overscroll-behavior: contain;
     }
     .subtle-scroll::-webkit-scrollbar {
@@ -59,38 +53,36 @@
       background: transparent;
     }
     .subtle-scroll::-webkit-scrollbar-thumb {
-      background-color: rgba(255, 255, 255, 0.14);
+      background-color: #27272a;
       border-radius: 9999px;
     }
     .subtle-scroll::-webkit-scrollbar-thumb:hover {
-      background-color: rgba(255, 255, 255, 0.26);
+      background-color: #3f3f46;
     }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased flex flex-col bg-[#111111] text-[#e4e4e7]">
+<body class="min-h-screen font-sans antialiased flex flex-col bg-[#09090b] text-[#a1a1aa]">
 
-  <!-- Header -->
-  <header class="border-b border-white/[0.09] bg-[#111111]/85 backdrop-blur-xl sticky top-0 z-20">
-    <div id="header-inner" class="max-w-[1680px] mx-auto px-4 sm:px-6 py-5">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-        <div class="flex flex-col gap-1">
-          <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500">
-            Training Reference
-          </span>
-          <h1 class="text-2xl sm:text-[28px] font-bold tracking-[-0.03em] text-white leading-none">
+  <!-- Compact Unified Sticky Header -->
+  <header class="sticky top-0 z-20 bg-[#09090b]/90 backdrop-blur-md border-b border-[#27272a]">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6">
+      <!-- Top Row: Title + View Toggle -->
+      <div class="flex items-center justify-between gap-4 py-4">
+        <div class="flex items-baseline gap-3 min-w-0">
+          <h1 class="text-[18px] sm:text-[20px] font-semibold tracking-[-0.025em] text-[#f4f4f5] whitespace-nowrap">
             The Body Pamphlet
           </h1>
-          <p class="text-xs sm:text-[13px] text-zinc-400 mt-0.5">
-            7 core pillars of physical adaptation. Tap any card or exercise to drill in.
-          </p>
+          <span class="hidden sm:inline text-[13px] text-[#71717a] truncate">
+            7 pillars of physical adaptation
+          </span>
         </div>
 
-        <!-- Layout Mode Switcher -->
-        <div class="inline-flex items-center p-1 rounded-full bg-white/[0.05] border border-white/[0.08] self-start sm:self-end shrink-0" role="group" aria-label="Layout mode">
+        <!-- View Switcher -->
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-[#111113] border border-[#27272a] shrink-0" role="group" aria-label="Layout mode">
           <button
             type="button"
             id="mode-list-btn"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] transition-colors cursor-pointer"
           >
             <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
@@ -100,7 +92,7 @@
           <button
             type="button"
             id="mode-wide-btn"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] transition-colors cursor-pointer"
           >
             <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
               <rect x="2" y="2.5" width="5" height="4.5" rx="1" />
@@ -108,35 +100,81 @@
               <rect x="2" y="9" width="5" height="4.5" rx="1" />
               <rect x="9" y="9" width="5" height="4.5" rx="1" />
             </svg>
-            Wide View
+            Wide
           </button>
         </div>
       </div>
 
-      <!-- Category Tabs -->
-      <nav aria-label="Training Pillars" class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-        <div id="pillar-tabs" class="flex items-center gap-1.5"></div>
-      </nav>
+      <!-- Toolbar Row: Pillar Tabs + Search + School Filter -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4">
+        <nav aria-label="Training Pillars" class="flex items-center overflow-x-auto no-scrollbar">
+          <div id="pillar-tabs" class="flex items-center gap-1"></div>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
+          <div class="relative flex-1 sm:w-60 sm:flex-initial">
+            <svg class="w-3.5 h-3.5 text-[#71717a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="9" cy="9" r="6" />
+              <path d="M13.5 13.5L17.5 17.5" />
+            </svg>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Search..."
+              aria-label="Search modalities and exercises"
+              class="w-full h-8 pl-8 pr-3 rounded-md text-[12.5px] bg-[#111113] border border-[#27272a] text-[#f4f4f5] placeholder:text-[#71717a] focus:outline-none focus:border-[#52525b] transition-colors"
+            />
+          </div>
+
+          <div class="relative shrink-0">
+            <select
+              id="school-select"
+              aria-label="Filter by school"
+              class="h-8 pl-3 pr-7 rounded-md text-[12.5px] bg-[#111113] border border-[#27272a] text-[#f4f4f5] focus:outline-none focus:border-[#52525b] transition-colors appearance-none cursor-pointer"
+            >
+              <option value="all">All schools</option>
+            </select>
+            <svg class="w-3.5 h-3.5 text-[#71717a] absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8l4 4 4-4" />
+            </svg>
+          </div>
+
+          <button
+            type="button"
+            id="clear-filters-btn"
+            class="hidden h-8 px-2.5 rounded-md text-[12px] font-medium text-[#a1a1aa] hover:text-[#f4f4f5] hover:bg-[#18181b] border border-transparent hover:border-[#27272a] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Clear
+          </button>
+
+          <button
+            type="button"
+            id="toggle-all-btn"
+            class="hidden h-8 px-3 rounded-md text-[12px] font-medium bg-[#111113] border border-[#27272a] text-[#a1a1aa] hover:text-[#f4f4f5] hover:border-[#3f3f46] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Expand all
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Main Reading Area -->
-  <main id="main-inner" class="flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-7">
-    <div id="controls-bar" class="mb-5 flex items-center justify-end gap-2"></div>
-    <div id="content-area" class="space-y-4"></div>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div id="content-area"></div>
   </main>
 
   <script>
-    const SCHOOL_STYLES = {
-      'Modern Science': 'bg-sky-400/10 text-sky-300 border-sky-400/20',
-      'Shaolin': 'bg-amber-300/10 text-amber-200 border-amber-300/20',
-      'Shaolin / Muay Thai': 'bg-amber-300/10 text-amber-200 border-amber-300/20',
-      'Judo': 'bg-rose-400/10 text-rose-300 border-rose-400/20',
-      'Martial Arts': 'bg-rose-400/10 text-rose-300 border-rose-400/20',
-      'Strongman': 'bg-orange-400/10 text-orange-300 border-orange-400/20',
-      'Primal Movement': 'bg-emerald-400/10 text-emerald-300 border-emerald-400/20',
-      'Breathwork': 'bg-violet-400/10 text-violet-300 border-violet-400/20'
-    };
+    const SCHOOLS = [
+      'Modern Science',
+      'Shaolin',
+      'Shaolin / Muay Thai',
+      'Judo',
+      'Martial Arts',
+      'Strongman',
+      'Primal Movement',
+      'Breathwork'
+    ];
 
     const PILLARS = [
       {
@@ -1190,6 +1228,7 @@
       }
     ];
 
+
     let activeView = 'all';
     let activeSchool = 'all';
     let searchQuery = '';
@@ -1197,77 +1236,6 @@
     const openPillars = new Set();
     const openModalities = new Set();
     const openExercises = new Set();
-
-    const WIDGET_SIZE_KEY = 'tbp_widget_sizes';
-    const WIDGET_CLASSES = {
-      S: 'col-span-1 h-[280px]',
-      M: 'col-span-1 h-[430px]',
-      L: 'md:col-span-2 h-[560px]'
-    };
-
-    function loadWidgetSizes() {
-      try {
-        return JSON.parse(localStorage.getItem(WIDGET_SIZE_KEY) || '{}') || {};
-      } catch {
-        return {};
-      }
-    }
-
-    const widgetSizes = loadWidgetSizes();
-
-    function getWidgetSize(id) {
-      const s = widgetSizes[id];
-      return WIDGET_CLASSES[s] ? s : 'M';
-    }
-
-    function setWidgetSize(id, size) {
-      if (size === 'M') {
-        delete widgetSizes[id];
-      } else {
-        widgetSizes[id] = size;
-      }
-      try {
-        localStorage.setItem(WIDGET_SIZE_KEY, JSON.stringify(widgetSizes));
-      } catch {}
-    }
-
-    function applyContainerWidth() {
-      const listBtn = document.getElementById('mode-list-btn');
-      const wideBtn = document.getElementById('mode-wide-btn');
-      const activeCls = 'bg-white text-black font-semibold shadow-sm';
-      const inactiveCls = 'text-zinc-400 hover:text-white font-medium';
-
-      listBtn.className = `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs transition-all cursor-pointer ${layoutMode === 'list' ? activeCls : inactiveCls}`;
-      wideBtn.className = `inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs transition-all cursor-pointer ${layoutMode === 'wide' ? activeCls : inactiveCls}`;
-    }
-
-    function itemMatchesFilters(item) {
-      if (activeSchool !== 'all' && item.school !== activeSchool) return false;
-      const q = searchQuery.trim().toLowerCase();
-      if (!q) return true;
-      if (item.name.toLowerCase().includes(q)) return true;
-      if (item.description.toLowerCase().includes(q)) return true;
-      if ((item.method || '').toLowerCase().includes(q)) return true;
-      if (item.school.toLowerCase().includes(q)) return true;
-      return item.exercises.some(ex => ex.name.toLowerCase().includes(q) || ex.howTo.toLowerCase().includes(q));
-    }
-
-    function bindLayoutSwitchers() {
-      document.getElementById('mode-list-btn').addEventListener('click', () => {
-        layoutMode = 'list';
-        applyContainerWidth();
-        renderControls();
-        renderContent();
-      });
-      document.getElementById('mode-wide-btn').addEventListener('click', () => {
-        layoutMode = 'wide';
-        activeView = 'all';
-        applyContainerWidth();
-        renderTabs();
-        renderControls();
-        renderContent();
-      });
-    }
 
     const PILLAR_ICONS = {
       // 1. Force & Power — flexed bicep
@@ -1386,25 +1354,111 @@
       'Internal Pressure / Intra-Abdominal Bracing': `<circle cx="12" cy="12" r="7.5"/><path d="M12 7.5v9M7.5 12h9"/><path d="M12 4.5V2.5M12 21.5v-2M4.5 12H2.5M21.5 12h-2" stroke-opacity="0.5"/>`
     };
 
-    function subIconBadge(name, school, size = 'sm') {
+
+    function subIconBadge(name) {
       const path = SUB_ICONS[name] || `<circle cx="12" cy="12" r="5"/>`;
-      const cls = SCHOOL_STYLES[school] || SCHOOL_STYLES['Modern Science'];
-      const box = size === 'md' ? 'w-8 h-8 rounded-lg' : 'w-7 h-7 rounded-lg';
-      const svgSize = size === 'md' ? 'w-4 h-4' : 'w-[15px] h-[15px]';
-      return `<span class="${box} border ${cls} flex items-center justify-center shrink-0"><svg class="${svgSize}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg></span>`;
+      return `<span class="w-5 h-5 text-[#71717a] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg></span>`;
     }
 
     function pillarBadge(id) {
       const icon = PILLAR_ICONS[id] || '';
-      return `<span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/[0.06] border border-white/[0.1] text-white flex items-center justify-center shrink-0">${icon}</span>`;
+      return `<span class="w-7 h-7 rounded-md bg-[#18181b] border border-[#27272a] text-[#f4f4f5] flex items-center justify-center shrink-0">${icon}</span>`;
     }
 
     function chevronSvg(extraClass = '') {
       return `
-        <svg class="chevron w-4 h-4 shrink-0 text-zinc-500 ${extraClass}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="chevron w-4 h-4 shrink-0 text-[#71717a] ${extraClass}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 7.5L10 12.5L15 7.5" />
         </svg>
       `;
+    }
+
+    function itemMatchesFilters(item) {
+      if (activeSchool !== 'all' && item.school !== activeSchool) return false;
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return true;
+      if (item.name.toLowerCase().includes(q)) return true;
+      if (item.description.toLowerCase().includes(q)) return true;
+      if ((item.method || '').toLowerCase().includes(q)) return true;
+      if (item.school.toLowerCase().includes(q)) return true;
+      return item.exercises.some(ex => ex.name.toLowerCase().includes(q) || ex.howTo.toLowerCase().includes(q));
+    }
+
+    function updateModeButtons() {
+      const listBtn = document.getElementById('mode-list-btn');
+      const wideBtn = document.getElementById('mode-wide-btn');
+      const activeCls = 'bg-[#f4f4f5] text-[#09090b] font-medium';
+      const inactiveCls = 'text-[#a1a1aa] hover:text-[#f4f4f5] font-medium';
+
+      listBtn.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] transition-colors cursor-pointer ${layoutMode === 'list' ? activeCls : inactiveCls}`;
+      wideBtn.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] transition-colors cursor-pointer ${layoutMode === 'wide' ? activeCls : inactiveCls}`;
+    }
+
+    function updateToolbarActions() {
+      const clearBtn = document.getElementById('clear-filters-btn');
+      const hasFilters = activeSchool !== 'all' || searchQuery.trim().length > 0;
+      clearBtn.classList.toggle('hidden', !hasFilters);
+
+      const toggleAllBtn = document.getElementById('toggle-all-btn');
+      const showToggleAll = layoutMode === 'list' && activeView === 'all';
+      toggleAllBtn.classList.toggle('hidden', !showToggleAll);
+      if (showToggleAll) {
+        toggleAllBtn.textContent = openPillars.size === PILLARS.length ? 'Collapse all' : 'Expand all';
+      }
+    }
+
+    function initControls() {
+      const schoolSelect = document.getElementById('school-select');
+      schoolSelect.innerHTML = `<option value="all">All schools</option>` +
+        SCHOOLS.map(s => `<option value="${s}">${s}</option>`).join('');
+
+      schoolSelect.addEventListener('change', (e) => {
+        activeSchool = e.target.value;
+        updateToolbarActions();
+        renderContent();
+      });
+
+      const searchInput = document.getElementById('search-input');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        updateToolbarActions();
+        renderContent();
+      });
+
+      document.getElementById('clear-filters-btn').addEventListener('click', () => {
+        activeSchool = 'all';
+        searchQuery = '';
+        schoolSelect.value = 'all';
+        searchInput.value = '';
+        updateToolbarActions();
+        renderContent();
+      });
+
+      document.getElementById('toggle-all-btn').addEventListener('click', () => {
+        if (openPillars.size === PILLARS.length) {
+          openPillars.clear();
+        } else {
+          PILLARS.forEach(p => openPillars.add(p.id));
+        }
+        updateToolbarActions();
+        renderContent();
+      });
+
+      document.getElementById('mode-list-btn').addEventListener('click', () => {
+        layoutMode = 'list';
+        updateModeButtons();
+        updateToolbarActions();
+        renderContent();
+      });
+
+      document.getElementById('mode-wide-btn').addEventListener('click', () => {
+        layoutMode = 'wide';
+        activeView = 'all';
+        updateModeButtons();
+        renderTabs();
+        updateToolbarActions();
+        renderContent();
+      });
     }
 
     function renderTabs() {
@@ -1417,10 +1471,10 @@
           <button
             type="button"
             data-id="${tab.id}"
-            class="px-4 py-1.5 rounded-full text-xs whitespace-nowrap transition-all border cursor-pointer ${
+            class="px-2.5 py-1 rounded-md text-[12.5px] whitespace-nowrap transition-colors border cursor-pointer ${
               active
-                ? 'bg-white text-black border-white font-semibold shadow-sm'
-                : 'bg-white/[0.04] text-zinc-300 border-white/[0.07] hover:bg-white/[0.09] hover:text-white font-medium'
+                ? 'bg-[#f4f4f5] text-[#09090b] border-[#f4f4f5] font-medium'
+                : 'bg-transparent text-[#a1a1aa] border-transparent hover:text-[#f4f4f5] hover:bg-[#18181b] font-medium'
             }"
           >
             ${tab.short}
@@ -1435,148 +1489,39 @@
             openPillars.add(activeView);
             layoutMode = 'list';
           }
-          applyContainerWidth();
+          updateModeButtons();
           renderTabs();
-          renderControls();
+          updateToolbarActions();
           renderContent();
         });
       });
     }
 
-    function renderControls() {
-      const bar = document.getElementById('controls-bar');
-      const schools = ['all', ...Object.keys(SCHOOL_STYLES)];
-      const hasCustomSizes = Object.keys(widgetSizes).length > 0;
-      const hasFilters = activeSchool !== 'all' || searchQuery.trim().length > 0;
-      const allOpen = openPillars.size === PILLARS.length;
-
-      bar.className = 'mb-5 flex flex-col gap-3';
-      bar.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="relative flex-1 max-w-md">
-            <svg class="w-3.5 h-3.5 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="9" cy="9" r="6" />
-              <path d="M13.5 13.5L17.5 17.5" />
-            </svg>
-            <input
-              id="search-input"
-              type="text"
-              value="${searchQuery.replace(/"/g, '&quot;')}"
-              placeholder="Search modalities, methods, or exercises..."
-              class="w-full pl-9 pr-4 py-2 rounded-full text-xs bg-[#1c1c1c] border border-white/[0.1] text-white placeholder:text-zinc-500 focus:outline-none focus:border-white/30 transition-colors"
-            />
-          </div>
-
-          <div class="flex items-center gap-2 shrink-0 flex-wrap">
-            ${hasFilters ? `
-              <button
-                type="button"
-                id="clear-filters-btn"
-                class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/[0.06] border border-white/[0.1] text-zinc-200 hover:text-white hover:bg-white/[0.12] transition-colors cursor-pointer"
-              >
-                Clear filters
-              </button>
-            ` : ''}
-            ${layoutMode === 'wide' && activeView === 'all' && hasCustomSizes ? `
-              <button
-                type="button"
-                id="reset-sizes-btn"
-                class="px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/[0.06] border border-white/[0.1] text-zinc-200 hover:text-white hover:bg-white/[0.12] transition-colors cursor-pointer"
-              >
-                Reset sizes
-              </button>
-            ` : ''}
-            ${layoutMode === 'list' && activeView === 'all' ? `
-              <button
-                type="button"
-                id="toggle-all-btn"
-                class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.06] border border-white/[0.1] text-zinc-200 hover:text-white hover:bg-white/[0.12] transition-colors cursor-pointer"
-              >
-                ${allOpen ? 'Collapse all pillars' : 'Expand all pillars'}
-              </button>
-            ` : ''}
-          </div>
-        </div>
-
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mr-1 shrink-0">School</span>
-          ${schools.map(school => {
-            const isActive = activeSchool === school;
-            const label = school === 'all' ? 'All' : school;
-            const activeStyle = isActive
-              ? 'bg-white text-black border-white font-semibold'
-              : (school === 'all'
-                  ? 'bg-white/[0.04] text-zinc-300 border-white/[0.08] hover:bg-white/[0.09] hover:text-white font-medium'
-                  : `${SCHOOL_STYLES[school]} opacity-80 hover:opacity-100 font-medium`);
+    function renderExerciseList(pillarId, itemIdx, exercises, compact = false) {
+      return `
+        <div class="border-t border-[#1f1f22]">
+          ${exercises.map((ex, exIdx) => {
+            const exKey = `${pillarId}-${itemIdx}-${exIdx}`;
+            const exOpen = openExercises.has(exKey);
             return `
-              <button
-                type="button"
-                data-school-filter="${school}"
-                class="px-3 py-1 rounded-full text-[11px] whitespace-nowrap border transition-all cursor-pointer ${activeStyle}"
-              >
-                ${label}
-              </button>
+              <div class="border-b border-[#1f1f22] last:border-b-0">
+                <button
+                  type="button"
+                  data-ex-toggle="${exKey}"
+                  aria-expanded="${exOpen}"
+                  class="w-full flex items-center justify-between gap-3 ${compact ? 'py-2.5 px-1' : 'py-3 px-2'} text-left text-[13px] font-medium text-[#e4e4e7] hover:text-[#f4f4f5] hover:bg-[#18181b]/70 transition-colors cursor-pointer focus:outline-none focus-visible:bg-[#18181b]"
+                >
+                  <span>${ex.name}</span>
+                  ${chevronSvg('w-3.5 h-3.5')}
+                </button>
+                <div class="${exOpen ? 'block' : 'hidden'} ${compact ? 'px-1 pb-3' : 'px-2 pb-3.5'} text-[13px] leading-relaxed text-[#a1a1aa]">
+                  ${ex.howTo}
+                </div>
+              </div>
             `;
           }).join('')}
         </div>
       `;
-
-      const searchEl = document.getElementById('search-input');
-      searchEl.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        renderContent();
-        const clearBtn = document.getElementById('clear-filters-btn');
-        if (!clearBtn && (activeSchool !== 'all' || searchQuery.trim().length > 0)) {
-          const caret = e.target.selectionStart;
-          renderControls();
-          const newInput = document.getElementById('search-input');
-          if (newInput) {
-            newInput.focus();
-            newInput.setSelectionRange(caret, caret);
-          }
-        }
-      });
-
-      bar.querySelectorAll('[data-school-filter]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeSchool = btn.dataset.schoolFilter;
-          renderControls();
-          renderContent();
-        });
-      });
-
-      const clearBtn = document.getElementById('clear-filters-btn');
-      if (clearBtn) {
-        clearBtn.addEventListener('click', () => {
-          activeSchool = 'all';
-          searchQuery = '';
-          renderControls();
-          renderContent();
-        });
-      }
-
-      const resetBtn = document.getElementById('reset-sizes-btn');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          Object.keys(widgetSizes).forEach(k => delete widgetSizes[k]);
-          try { localStorage.removeItem(WIDGET_SIZE_KEY); } catch {}
-          renderControls();
-          renderContent();
-        });
-      }
-
-      const toggleAllBtn = document.getElementById('toggle-all-btn');
-      if (toggleAllBtn) {
-        toggleAllBtn.addEventListener('click', () => {
-          if (openPillars.size === PILLARS.length) {
-            openPillars.clear();
-          } else {
-            PILLARS.forEach(p => openPillars.add(p.id));
-          }
-          renderControls();
-          renderContent();
-        });
-      }
     }
 
     function renderContent() {
@@ -1592,141 +1537,81 @@
       if (visiblePillars.length === 0) {
         area.className = 'w-full';
         area.innerHTML = `
-          <div class="rounded-2xl border border-white/[0.1] bg-[#1c1c1c] px-6 py-12 text-center">
-            <p class="text-sm font-semibold text-white">No modalities match those filters</p>
-            <p class="mt-1 text-xs text-zinc-400">Try clearing the search or choosing another school.</p>
+          <div class="rounded-xl border border-[#27272a] bg-[#111113] px-6 py-16 text-center">
+            <p class="text-[14px] font-medium text-[#f4f4f5]">No matching modalities</p>
+            <p class="mt-1.5 text-[13px] text-[#71717a]">Try clearing your search or selecting another school.</p>
           </div>
         `;
         return;
       }
 
       if (layoutMode === 'wide' && activeView === 'all') {
-        area.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 grid-flow-dense gap-5';
-        area.innerHTML = visiblePillars.map(pillar => {
-          const wSize = getWidgetSize(pillar.id);
-          const wClass = WIDGET_CLASSES[wSize];
-          const bodyGrid = wSize === 'L' ? 'grid grid-cols-1 md:grid-cols-2 gap-2.5 content-start items-start' : 'space-y-2';
-          return `
-          <section data-widget-card="${pillar.id}" class="rounded-2xl border border-white/[0.12] bg-[#1c1c1c] shadow-[0_12px_40px_rgba(0,0,0,0.45)] overflow-hidden flex flex-col transition-all duration-300 ease-out ${wClass}">
-            <div class="flex items-center justify-between gap-2 px-4 sm:px-5 py-4 bg-[#232323] border-b border-white/[0.09] shrink-0">
+        area.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-start';
+        area.innerHTML = visiblePillars.map(pillar => `
+          <section class="rounded-xl border border-[#27272a] bg-[#111113] overflow-hidden flex flex-col">
+            <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-[#27272a]">
               <button
                 type="button"
                 data-focus-pillar="${pillar.id}"
-                class="flex items-center gap-3 min-w-0 text-left group cursor-pointer"
+                class="flex items-start gap-3 min-w-0 text-left group cursor-pointer focus:outline-none"
                 title="Focus ${pillar.title}"
               >
-                ${pillarBadge(pillar.id)}
-                <h2 class="text-[15px] font-bold text-white tracking-[-0.02em] truncate group-hover:text-zinc-300 transition-colors">
+                <span class="mt-0.5">${pillarBadge(pillar.id)}</span>
+                <h2 class="text-[15px] font-semibold text-[#f4f4f5] tracking-[-0.02em] leading-snug group-hover:underline underline-offset-4 decoration-[#52525b]">
                   ${pillar.title}
                 </h2>
               </button>
-              <div class="flex items-center gap-2 shrink-0">
-                <div class="inline-flex items-center p-0.5 rounded-full bg-black/50 border border-white/[0.08] opacity-65 hover:opacity-100 transition-opacity" role="group" aria-label="Resize ${pillar.title}">
-                  ${['S', 'M', 'L'].map(sz => `
-                    <button
-                      type="button"
-                      data-widget-size="${pillar.id}:${sz}"
-                      title="Size ${sz}"
-                      class="w-6 h-5 rounded-full text-[10px] font-semibold transition-all cursor-pointer ${
-                        wSize === sz
-                          ? 'bg-white text-black'
-                          : 'text-zinc-500 hover:text-white'
-                      }"
-                    >${sz}</button>
-                  `).join('')}
-                </div>
-                <span class="text-[11px] font-semibold text-zinc-400 shrink-0 px-2 py-0.5 rounded-full bg-white/[0.05]">
-                  ${pillar.items.length}
-                </span>
-              </div>
+              <span class="text-[12px] font-medium text-[#71717a] tabular-nums shrink-0 mt-1">
+                ${pillar.items.length}
+              </span>
             </div>
 
-            <div class="p-3.5 ${bodyGrid} flex-1 overflow-y-auto subtle-scroll">
+            <div class="max-h-[480px] overflow-y-auto subtle-scroll">
               ${pillar.items.map((item, itemIdx) => {
-                const schoolClass = SCHOOL_STYLES[item.school] || SCHOOL_STYLES['Modern Science'];
                 const modKey = `${pillar.id}-${itemIdx}`;
                 const modOpen = openModalities.has(modKey);
                 return `
-                  <article class="rounded-xl bg-[#262626] hover:bg-[#2f2f2f] border border-white/[0.07] transition-colors overflow-hidden">
+                  <article class="border-b border-[#1f1f22] last:border-b-0">
                     <button
                       type="button"
                       data-mod-toggle="${modKey}"
                       aria-expanded="${modOpen}"
-                      class="w-full px-3.5 py-3 text-left transition-colors cursor-pointer flex items-center justify-between gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded-xl"
+                      class="w-full px-5 py-3.5 text-left hover:bg-[#18181b] transition-colors cursor-pointer flex items-center justify-between gap-3 focus:outline-none focus-visible:bg-[#18181b]"
                     >
-                      <div class="flex items-center gap-3 min-w-0">
-                        ${subIconBadge(item.name, item.school, 'sm')}
-                        <div class="flex flex-col gap-1 min-w-0">
-                          <h3 class="text-[13.5px] font-semibold text-zinc-100 leading-snug tracking-[-0.01em] truncate">
-                            ${item.name}
-                          </h3>
-                          <div>
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium border ${schoolClass}">
-                              ${item.school}
-                            </span>
-                          </div>
-                        </div>
+                      <div class="flex items-center gap-3 min-w-0 flex-1">
+                        ${subIconBadge(item.name)}
+                        <h3 class="text-[13.5px] font-medium text-[#f4f4f5] leading-snug tracking-[-0.01em]">
+                          ${item.name}
+                        </h3>
                       </div>
-                      ${chevronSvg('w-3.5 h-3.5')}
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#18181b] border border-[#27272a] text-[#a1a1aa] whitespace-nowrap">
+                          ${item.school}
+                        </span>
+                        ${chevronSvg('w-3.5 h-3.5')}
+                      </div>
                     </button>
 
-                    <div class="${modOpen ? 'block' : 'hidden'} px-3.5 pb-3.5 pt-2.5 border-t border-white/[0.08] space-y-3 bg-[#202020]">
+                    <div class="${modOpen ? 'block' : 'hidden'} px-5 pb-4 pt-1 bg-[#141417]">
                       ${item.method ? `
-                        <div>
-                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-medium bg-white/[0.09] text-zinc-200">
-                            ${item.method}
-                          </span>
+                        <div class="mb-2 text-[11.5px] font-medium text-[#71717a]">
+                          ${item.method}
                         </div>
                       ` : ''}
-                      <p class="text-[12.5px] text-zinc-300 leading-relaxed">
+                      <p class="text-[13px] text-[#a1a1aa] leading-relaxed mb-4">
                         ${item.description}
                       </p>
-
-                      <div class="pt-2.5 border-t border-white/[0.08] space-y-1.5">
-                        <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-2">
-                          Exercises
-                        </span>
-                        <div class="rounded-lg border border-white/[0.08] bg-[#2a2a2a] divide-y divide-white/[0.07] overflow-hidden">
-                          ${item.exercises.map((ex, exIdx) => {
-                            const exKey = `${pillar.id}-${itemIdx}-${exIdx}`;
-                            const exOpen = openExercises.has(exKey);
-                            return `
-                              <div>
-                                <button
-                                  type="button"
-                                  data-ex-toggle="${exKey}"
-                                  aria-expanded="${exOpen}"
-                                  class="w-full flex items-center justify-between gap-3 px-3 py-2.5 text-left text-xs font-medium text-zinc-100 hover:bg-white/[0.05] hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-                                >
-                                  <span>${ex.name}</span>
-                                  ${chevronSvg('w-3 h-3')}
-                                </button>
-                                <div class="${exOpen ? 'block' : 'hidden'} px-3 pb-3 pt-0.5 text-xs leading-relaxed text-zinc-400">
-                                  ${ex.howTo}
-                                </div>
-                              </div>
-                            `;
-                          }).join('')}
-                        </div>
+                      <div class="text-[11px] font-medium uppercase tracking-[0.08em] text-[#71717a] mb-1.5">
+                        Exercises
                       </div>
+                      ${renderExerciseList(pillar.id, itemIdx, item.exercises, true)}
                     </div>
                   </article>
                 `;
               }).join('')}
             </div>
           </section>
-        `;
-        }).join('');
-
-        area.querySelectorAll('[data-widget-size]').forEach(btn => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const [id, sz] = btn.dataset.widgetSize.split(':');
-            setWidgetSize(id, sz);
-            renderControls();
-            renderContent();
-          });
-        });
+        `).join('');
 
         area.querySelectorAll('[data-focus-pillar]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1734,9 +1619,9 @@
             activeView = id;
             layoutMode = 'list';
             openPillars.add(id);
-            applyContainerWidth();
+            updateModeButtons();
             renderTabs();
-            renderControls();
+            updateToolbarActions();
             renderContent();
           });
         });
@@ -1763,89 +1648,63 @@
         return;
       }
 
-      area.className = 'space-y-4';
+      area.className = 'space-y-6';
       area.innerHTML = visiblePillars.map(pillar => {
         const isOpen = activeView !== 'all' || openPillars.has(pillar.id);
 
         return `
-          <section class="rounded-2xl border border-white/[0.12] bg-[#1c1c1c] shadow-[0_12px_40px_rgba(0,0,0,0.4)] overflow-hidden">
+          <section class="rounded-xl border border-[#27272a] bg-[#111113] overflow-hidden">
             <button
               type="button"
               data-pillar-toggle="${pillar.id}"
               aria-expanded="${isOpen}"
-              class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left bg-[#232323] hover:bg-[#2a2a2a] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+              class="w-full flex items-center justify-between gap-4 px-5 sm:px-6 py-4 text-left hover:bg-[#18181b] transition-colors cursor-pointer focus:outline-none focus-visible:bg-[#18181b]"
             >
-              <div class="flex items-center gap-3.5 min-w-0">
+              <div class="flex items-center gap-3 min-w-0">
                 ${pillarBadge(pillar.id)}
-                <h2 class="text-base sm:text-lg font-bold text-white tracking-[-0.02em] truncate">
+                <h2 class="text-[16px] font-semibold text-[#f4f4f5] tracking-[-0.02em] leading-snug">
                   ${pillar.title}
                 </h2>
               </div>
               <div class="flex items-center gap-3 shrink-0">
-                <span class="text-xs font-medium text-zinc-400">${pillar.items.length} modalities</span>
+                <span class="text-[12px] font-medium text-[#71717a] tabular-nums">${pillar.items.length} modalities</span>
                 ${chevronSvg()}
               </div>
             </button>
 
-            <div class="${isOpen ? 'block' : 'hidden'} border-t border-white/[0.09] p-4 sm:p-5 bg-[#191919]">
-              <div class="flex flex-col gap-3">
-                ${pillar.items.map((item, itemIdx) => {
-                  const schoolClass = SCHOOL_STYLES[item.school] || SCHOOL_STYLES['Modern Science'];
-                  return `
-                    <article class="p-5 sm:p-6 rounded-xl bg-[#222222] border border-white/[0.07] grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-5 lg:gap-8 items-start">
-                      <div class="flex flex-col gap-3 max-w-xl">
-                        <div class="flex items-center gap-3 min-w-0">
-                          ${subIconBadge(item.name, item.school, 'md')}
-                          <h3 class="text-[15px] sm:text-base font-bold text-white tracking-[-0.015em]">
-                            ${item.name}
-                          </h3>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${schoolClass}">
-                            ${item.school}
-                          </span>
-                          ${item.method ? `
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/[0.08] text-zinc-200">
-                              ${item.method}
-                            </span>
-                          ` : ''}
-                        </div>
-                        <p class="text-[13.5px] text-zinc-300 leading-relaxed">
-                          ${item.description}
-                        </p>
+            <div class="${isOpen ? 'block' : 'hidden'} border-t border-[#27272a]">
+              ${pillar.items.map((item, itemIdx) => `
+                <article class="px-5 sm:px-6 py-5 sm:py-6 border-b border-[#1f1f22] last:border-b-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-6 items-start">
+                  <div class="flex flex-col gap-2.5 max-w-xl">
+                    <div class="flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-3 min-w-0">
+                        ${subIconBadge(item.name)}
+                        <h3 class="text-[15px] font-semibold text-[#f4f4f5] tracking-[-0.015em] leading-snug">
+                          ${item.name}
+                        </h3>
                       </div>
+                      <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-[#18181b] border border-[#27272a] text-[#a1a1aa] whitespace-nowrap shrink-0">
+                        ${item.school}
+                      </span>
+                    </div>
+                    ${item.method ? `
+                      <div class="text-[12px] font-medium text-[#71717a] pl-8">
+                        ${item.method}
+                      </div>
+                    ` : ''}
+                    <p class="text-[13.5px] text-[#a1a1aa] leading-relaxed pl-8">
+                      ${item.description}
+                    </p>
+                  </div>
 
-                      <div>
-                        <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-2">
-                          Exercises
-                        </span>
-                        <div class="rounded-xl border border-white/[0.08] bg-[#2a2a2a] divide-y divide-white/[0.07] overflow-hidden">
-                          ${item.exercises.map((ex, exIdx) => {
-                            const exKey = `${pillar.id}-${itemIdx}-${exIdx}`;
-                            const exOpen = openExercises.has(exKey);
-                            return `
-                              <div>
-                                <button
-                                  type="button"
-                                  data-ex-toggle="${exKey}"
-                                  aria-expanded="${exOpen}"
-                                  class="w-full flex items-center justify-between gap-3 px-4 py-3 text-left text-[13px] font-medium text-zinc-100 hover:bg-white/[0.05] hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-                                >
-                                  <span>${ex.name}</span>
-                                  ${chevronSvg('w-3.5 h-3.5')}
-                                </button>
-                                <div class="${exOpen ? 'block' : 'hidden'} px-4 pb-3.5 pt-0.5 text-[12.5px] leading-relaxed text-zinc-400">
-                                  ${ex.howTo}
-                                </div>
-                              </div>
-                            `;
-                          }).join('')}
-                        </div>
-                      </div>
-                    </article>
-                  `;
-                }).join('')}
-              </div>
+                  <div>
+                    <div class="text-[11px] font-medium uppercase tracking-[0.08em] text-[#71717a] mb-2 px-2">
+                      Exercises
+                    </div>
+                    ${renderExerciseList(pillar.id, itemIdx, item.exercises, false)}
+                  </div>
+                </article>
+              `).join('')}
             </div>
           </section>
         `;
@@ -1858,7 +1717,7 @@
             activeView = 'all';
             openPillars.delete(id);
             renderTabs();
-            renderControls();
+            updateToolbarActions();
             renderContent();
             return;
           }
@@ -1867,7 +1726,7 @@
           } else {
             openPillars.add(id);
           }
-          renderControls();
+          updateToolbarActions();
           renderContent();
         });
       });
@@ -1895,10 +1754,10 @@
       });
     }
 
-    bindLayoutSwitchers();
-    applyContainerWidth();
+    initControls();
+    updateModeButtons();
     renderTabs();
-    renderControls();
+    updateToolbarActions();
     renderContent();
   </script>
 </body>
