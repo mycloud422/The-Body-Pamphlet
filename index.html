@@ -1205,10 +1205,43 @@
     ];
 
     let activeView = 'all';
-    let layoutMode = 'list'; // 'list' | 'wide'
+    let layoutMode = 'wide'; // 'list' | 'wide'
     const openPillars = new Set();
     const openModalities = new Set();
     const openExercises = new Set();
+
+    const WIDGET_SIZE_KEY = 'tbp_widget_sizes';
+    const WIDGET_CLASSES = {
+      S: 'col-span-1 h-[280px]',
+      M: 'col-span-1 h-[430px]',
+      L: 'md:col-span-2 h-[560px]'
+    };
+
+    function loadWidgetSizes() {
+      try {
+        return JSON.parse(localStorage.getItem(WIDGET_SIZE_KEY) || '{}') || {};
+      } catch {
+        return {};
+      }
+    }
+
+    const widgetSizes = loadWidgetSizes();
+
+    function getWidgetSize(id) {
+      const s = widgetSizes[id];
+      return WIDGET_CLASSES[s] ? s : 'M';
+    }
+
+    function setWidgetSize(id, size) {
+      if (size === 'M') {
+        delete widgetSizes[id];
+      } else {
+        widgetSizes[id] = size;
+      }
+      try {
+        localStorage.setItem(WIDGET_SIZE_KEY, JSON.stringify(widgetSizes));
+      } catch {}
+    }
 
     function applyContainerWidth() {
       const wide = layoutMode === 'wide' && activeView === 'all';
@@ -1429,10 +1462,29 @@
       }
 
       if (layoutMode === 'wide') {
-        bar.className = 'mb-4 flex items-center justify-between gap-2 text-xs text-[#94a3b8]';
+        const hasCustomSizes = Object.keys(widgetSizes).length > 0;
+        bar.className = 'mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#94a3b8]';
         bar.innerHTML = `
-          <span>Showing all ${PILLARS.length} categories side-by-side — click a category title to focus, or click any exercise to expand.</span>
+          <span>Use <strong class="text-[#cbd5e1] font-medium">S / M / L</strong> on any card to resize like desktop widgets, or click a title to focus.</span>
+          ${hasCustomSizes ? `
+            <button
+              type="button"
+              id="reset-sizes-btn"
+              class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#141820] border border-[#262c38] text-[#94a3b8] hover:text-[#f8fafc] hover:border-[#d97706] transition-colors cursor-pointer"
+            >
+              Reset sizes
+            </button>
+          ` : ''}
         `;
+        const resetBtn = document.getElementById('reset-sizes-btn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            Object.keys(widgetSizes).forEach(k => delete widgetSizes[k]);
+            try { localStorage.removeItem(WIDGET_SIZE_KEY); } catch {}
+            renderControls();
+            renderContent();
+          });
+        }
         return;
       }
 
@@ -1466,10 +1518,14 @@
         : PILLARS.filter(p => p.id === activeView);
 
       if (layoutMode === 'wide' && activeView === 'all') {
-        area.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
-        area.innerHTML = visiblePillars.map(pillar => `
-          <section class="rounded-2xl border border-[#262c38] bg-[#10141c] overflow-hidden flex flex-col h-[430px]">
-            <div class="flex items-center justify-between gap-3 px-5 py-4 bg-[#151a24] border-b border-[#262c38] shrink-0">
+        area.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 grid-flow-dense gap-6';
+        area.innerHTML = visiblePillars.map(pillar => {
+          const wSize = getWidgetSize(pillar.id);
+          const wClass = WIDGET_CLASSES[wSize];
+          const bodyGrid = wSize === 'L' ? 'grid grid-cols-1 md:grid-cols-2 gap-3 content-start items-start' : 'space-y-3';
+          return `
+          <section data-widget-card="${pillar.id}" class="rounded-2xl border border-[#262c38] bg-[#10141c] overflow-hidden flex flex-col transition-all duration-300 ease-out ${wClass}">
+            <div class="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 bg-[#151a24] border-b border-[#262c38] shrink-0">
               <button
                 type="button"
                 data-focus-pillar="${pillar.id}"
@@ -1481,12 +1537,28 @@
                   ${pillar.title}
                 </h2>
               </button>
-              <span class="text-[11px] text-[#94a3b8] shrink-0 px-2.5 py-0.5 rounded-full bg-[#0b0d11] border border-[#262c38]">
-                ${pillar.items.length}
-              </span>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="inline-flex items-center p-0.5 rounded-md bg-[#0b0d11] border border-[#262c38] opacity-70 hover:opacity-100 transition-opacity" role="group" aria-label="Resize ${pillar.title}">
+                  ${['S', 'M', 'L'].map(sz => `
+                    <button
+                      type="button"
+                      data-widget-size="${pillar.id}:${sz}"
+                      title="Size ${sz}"
+                      class="px-1.5 py-0.5 rounded text-[10px] font-semibold transition-colors cursor-pointer ${
+                        wSize === sz
+                          ? 'bg-[#f59e0b] text-[#0b0d11]'
+                          : 'text-[#94a3b8] hover:text-[#f8fafc]'
+                      }"
+                    >${sz}</button>
+                  `).join('')}
+                </div>
+                <span class="text-[11px] text-[#94a3b8] shrink-0 px-2 py-0.5 rounded-full bg-[#0b0d11] border border-[#262c38]">
+                  ${pillar.items.length}
+                </span>
+              </div>
             </div>
 
-            <div class="p-4 space-y-3 bg-[#0b0d11]/40 flex-1 overflow-y-auto subtle-scroll">
+            <div class="p-4 ${bodyGrid} bg-[#0b0d11]/40 flex-1 overflow-y-auto subtle-scroll">
               ${pillar.items.map((item, itemIdx) => {
                 const schoolClass = SCHOOL_STYLES[item.school] || SCHOOL_STYLES['Modern Science'];
                 const modKey = `${pillar.id}-${itemIdx}`;
@@ -1558,7 +1630,18 @@
               }).join('')}
             </div>
           </section>
-        `).join('');
+        `;
+        }).join('');
+
+        area.querySelectorAll('[data-widget-size]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const [id, sz] = btn.dataset.widgetSize.split(':');
+            setWidgetSize(id, sz);
+            renderControls();
+            renderContent();
+          });
+        });
 
         area.querySelectorAll('[data-focus-pillar]').forEach(btn => {
           btn.addEventListener('click', () => {
