@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141820" />
+      <stop offset="100%" stop-color="#0b0d11" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dark rounded icon base (safe full-bleed for iOS apple-touch-icon) -->
+  <rect width="180" height="180" rx="38" fill="url(#bg)" />
+  <rect x="6" y="6" width="168" height="168" rx="33" fill="none" stroke="#262c38" stroke-width="2" />
+
+  <!-- Subtle outer emblem ring -->
+  <circle cx="90" cy="90" r="61" fill="none" stroke="#f59e0b" stroke-opacity="0.18" stroke-width="2.5" />
+
+  <!-- Geometric Armored Shield -->
+  <path
+    d="M90 31 L141 51 V93 C141 124 119 145 90 155 C61 145 39 124 39 93 V51 Z"
+    fill="#10141c"
+    stroke="url(#gold)"
+    stroke-width="6.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Stylized Human / Vital Column Emblem inside shield -->
+  <circle cx="90" cy="67" r="11" fill="url(#gold)" />
+  <path
+    d="M64 89 C73 84 82 82 90 82 C98 82 107 84 116 89 L111 101 C104 98 97 96 90 96 C83 96 76 98 69 101 Z"
+    fill="url(#gold)"
+  />
+  <!-- Central spine / power pillar -->
+  <path
+    d="M83 94 H97 L94 132 L90 137 L86 132 Z"
+    fill="url(#gold)"
+  />
+</svg>
