@@ -68,7 +68,7 @@
     <div id="header-inner" class="max-w-5xl mx-auto px-4 sm:px-6 py-5 transition-all">
       <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div class="flex flex-col gap-1">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f59e0b]">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#94a3b8]">
             Reference Matrix
           </span>
           <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#f8fafc]">
@@ -1234,7 +1234,7 @@
 
       const listBtn = document.getElementById('mode-list-btn');
       const wideBtn = document.getElementById('mode-wide-btn');
-      const activeCls = 'bg-[#f59e0b] text-[#0b0d11] font-semibold';
+      const activeCls = 'bg-[#e2e8f0] text-[#0b0d11] font-semibold';
       const inactiveCls = 'text-[#94a3b8] hover:text-[#f8fafc] font-medium';
 
       listBtn.className = `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs transition-colors cursor-pointer ${layoutMode === 'list' ? activeCls : inactiveCls}`;
@@ -1385,7 +1385,7 @@
 
     function pillarBadge(id) {
       const icon = PILLAR_ICONS[id] || '';
-      return `<span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#f59e0b]/10 border border-[#f59e0b]/25 text-[#f59e0b] flex items-center justify-center shrink-0">${icon}</span>`;
+      return `<span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#e2e8f0]/10 border border-[#e2e8f0]/20 text-[#e2e8f0] flex items-center justify-center shrink-0">${icon}</span>`;
     }
 
     function chevronSvg(extraClass = '') {
@@ -1408,8 +1408,8 @@
             data-id="${tab.id}"
             class="px-3.5 py-2 rounded-lg text-xs whitespace-nowrap transition-colors border cursor-pointer ${
               active
-                ? 'bg-[#f59e0b] text-[#0b0d11] border-[#f59e0b] font-semibold'
-                : 'bg-[#141820] text-[#cbd5e1] border-[#262c38] hover:border-[#d97706] hover:text-[#f8fafc] font-medium'
+                ? 'bg-[#e2e8f0] text-[#0b0d11] border-[#e2e8f0] font-semibold'
+                : 'bg-[#141820] text-[#cbd5e1] border-[#262c38] hover:border-[#64748b] hover:text-[#f8fafc] font-medium'
             }"
           >
             ${tab.short}
@@ -1449,7 +1449,7 @@
             <button
               type="button"
               id="reset-sizes-btn"
-              class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#141820] border border-[#262c38] text-[#94a3b8] hover:text-[#f8fafc] hover:border-[#d97706] transition-colors cursor-pointer"
+              class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#141820] border border-[#262c38] text-[#94a3b8] hover:text-[#f8fafc] hover:border-[#64748b] transition-colors cursor-pointer"
             >
               Reset sizes
             </button>
@@ -1473,7 +1473,7 @@
         <button
           type="button"
           id="toggle-all-btn"
-          class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#141820] border border-[#262c38] text-[#94a3b8] hover:text-[#f8fafc] hover:border-[#d97706] transition-colors cursor-pointer"
+          class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#141820] border border-[#262c38] text-[#94a3b8] hover:text-[#f8fafc] hover:border-[#64748b] transition-colors cursor-pointer"
         >
           ${allOpen ? 'Collapse all pillars' : 'Expand all pillars'}
         </button>
@@ -1512,7 +1512,7 @@
                 title="Focus ${pillar.title}"
               >
                 ${pillarBadge(pillar.id)}
-                <h2 class="text-sm sm:text-[15px] font-bold text-[#f8fafc] tracking-tight truncate group-hover:text-[#f59e0b] transition-colors">
+                <h2 class="text-sm sm:text-[15px] font-bold text-[#f8fafc] tracking-tight truncate group-hover:text-[#93c5fd] transition-colors">
                   ${pillar.title}
                 </h2>
               </button>
@@ -1525,7 +1525,7 @@
                       title="Size ${sz}"
                       class="px-1.5 py-0.5 rounded text-[10px] font-semibold transition-colors cursor-pointer ${
                         wSize === sz
-                          ? 'bg-[#f59e0b] text-[#0b0d11]'
+                          ? 'bg-[#e2e8f0] text-[#0b0d11]'
                           : 'text-[#94a3b8] hover:text-[#f8fafc]'
                       }"
                     >${sz}</button>
